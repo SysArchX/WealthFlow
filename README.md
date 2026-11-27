@@ -2,7 +2,7 @@
 
 WealthFlow é um aplicativo mobile de gestão financeira pessoal com onboarding guiado, painel de metas com juros compostos, lançamentos, contas recorrentes, consultas de mercado e builds nativos diretos no GitHub Actions.
 
-O projeto não usa EAS Build, conta Expo ou token de serviço externo. O APK Android e o IPA iOS são gerados nos runners do GitHub e publicados como artefatos e Release.
+O APK Android e o IPA iOS são gerados nos runners do GitHub e publicados como artefatos e Release.
 
 ## Visão geral
 
@@ -75,8 +75,6 @@ O cartão de saldo usa degradê de `#00FA9A` para `#7FFFD4`. Textos e ícones so
 
 - Android: JDK 17, Android SDK e Gradle
 - iOS: macOS com Xcode, Command Line Tools e CocoaPods
-
-Não são necessários `eas-cli`, login na Expo ou `EXPO_TOKEN`.
 
 ## Instalação
 

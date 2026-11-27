@@ -1,6 +1,6 @@
 name: Build direto (APK + IPA unsigned)
 
-# Build 100% nativo nos runners do GitHub: sem EAS, sem conta Expo e sem token.
+# Builds nativos nos runners do GitHub, com artefatos e Release.
 # O .ipa sai SEM ASSINATURA: para instalar no iPhone, re-assine com Apple ID
 # usando Sideloadly, AltStore, Xcode (janela Devices) ou ferramenta equivalente.
 # Segue o mesmo padrão de entrega do SysArchX/FastSearchX: validação com set -eux,
@@ -190,7 +190,7 @@ jobs:
           cat > RELEASE_NOTES.md <<EOF
           WealthFlow ${VERSION#v}
 
-          Pacotes gerados diretamente nos runners do GitHub Actions, sem EAS.
+          Pacotes gerados nos runners do GitHub Actions.
 
           - WealthFlow.apk: build Android release.
           - WealthFlow.ipa: build iOS sem assinatura. Re-assine com Apple ID antes de instalar em um dispositivo.
