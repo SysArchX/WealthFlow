@@ -8,7 +8,7 @@ interface CardProps extends ViewProps {
 export function Card({ children, className = '', ...rest }: CardProps) {
   return (
     <View
-      className={`rounded-card border border-line bg-surface ${className}`}
+      className={`rounded-card border border-line bg-card ${className}`}
       {...rest}
     >
       {children}

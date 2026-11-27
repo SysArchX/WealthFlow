@@ -1,3 +1,4 @@
+import { COLORS } from '../../theme/palette';
 import { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { ArrowRight, Scissors, Sparkles } from 'lucide-react-native';
@@ -37,11 +38,11 @@ export function CutSimulator({
     <Card className="p-5">
       <View className="flex-row items-center gap-2">
         <View className="h-9 w-9 items-center justify-center rounded-xl bg-accent/15">
-          <Scissors size={18} color="#3B82F6" strokeWidth={2.2} />
+          <Scissors size={18} color={COLORS.accent} strokeWidth={2.2} />
         </View>
         <View className="flex-1">
-          <Text className="text-[15px] font-bold text-ink">Simulador de cortes</Text>
-          <Text className="text-[11px] text-muted">Quanto tempo você ganha ao economizar?</Text>
+          <Text className="text-[15px] font-bold text-text">Simulador de cortes</Text>
+          <Text className="text-[11px] text-secondary">Quanto tempo você ganha ao economizar?</Text>
         </View>
       </View>
 
@@ -60,7 +61,7 @@ export function CutSimulator({
                 active ? 'bg-accent' : 'bg-raised'
               }`}
             >
-              <Text className={`text-xs font-bold ${active ? 'text-white' : 'text-muted'}`}>
+              <Text className={`text-xs font-bold ${active ? 'text-on-accent' : 'text-secondary'}`}>
                 - {formatBRL(step)}/mês
               </Text>
             </Pressable>
@@ -74,21 +75,21 @@ export function CutSimulator({
           }}
           className="rounded-full bg-raised px-3.5 py-2"
         >
-          <Text className="text-xs font-bold text-muted">Cortar tudo</Text>
+          <Text className="text-xs font-bold text-secondary">Cortar tudo</Text>
         </Pressable>
       </View>
 
       <View className="mt-4 flex-row items-center justify-between rounded-2xl bg-raised px-4 py-3">
         <View>
-          <Text className="text-[11px] text-muted">Novo aporte</Text>
-          <Text className="text-[15px] font-extrabold text-ink">
+          <Text className="text-[11px] text-secondary">Novo aporte</Text>
+          <Text className="text-[15px] font-extrabold text-text">
             {formatBRL(simulation.newContribution)}
           </Text>
         </View>
-        <ArrowRight size={18} color="#64748B" />
+        <ArrowRight size={18} color={COLORS.secondary} />
         <View className="items-end">
-          <Text className="text-[11px] text-muted">Tempo ganho</Text>
-          <Text className="text-[15px] font-extrabold text-brand">
+          <Text className="text-[11px] text-secondary">Tempo ganho</Text>
+          <Text className="text-[15px] font-extrabold text-primary">
             {simulation.monthsGained} meses
           </Text>
         </View>
@@ -102,10 +103,10 @@ export function CutSimulator({
             onApply(boundedCut);
             setCut(0);
           }}
-          className="mt-3 flex-row items-center justify-center gap-2 rounded-2xl border border-brand/40 py-3"
+          className="mt-3 flex-row items-center justify-center gap-2 rounded-2xl border border-primary/40 py-3"
         >
-          <Sparkles size={15} color="#10B981" />
-          <Text className="text-xs font-bold text-brand">
+          <Sparkles size={15} color={COLORS.primary} />
+          <Text className="text-xs font-bold text-primary">
             Aplicar corte no meu aporte mensal
           </Text>
         </Pressable>

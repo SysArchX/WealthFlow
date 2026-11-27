@@ -24,8 +24,8 @@ export function ContributionStep({
 
   return (
     <View>
-      <Text className="text-[28px] font-black text-ink">Quanto você consegue poupar?</Text>
-      <Text className="mt-2 text-sm leading-5 text-muted">
+      <Text className="text-[28px] font-black text-text">Quanto você consegue poupar?</Text>
+      <Text className="mt-2 text-sm leading-5 text-secondary">
         Não precisa ser perfeito. Você pode ajustar isso quando quiser.
       </Text>
 
@@ -52,20 +52,20 @@ export function ContributionStep({
                 <Text className="text-center text-sm font-extrabold text-accent">
                   {percentage * 100}%
                 </Text>
-                <Text className="mt-1 text-center text-[10px] text-muted">{formatBRL(amount)}</Text>
+                <Text className="mt-1 text-center text-[10px] text-secondary">{formatBRL(amount)}</Text>
               </Pressable>
             );
           })}
         </View>
       </View>
 
-      <View className="rounded-2xl border border-brand/30 bg-brand/10 p-4">
-        <Text className="text-xs font-semibold uppercase tracking-wide text-brand">
+      <View className="rounded-2xl border border-primary/30 bg-primary/10 p-4">
+        <Text className="text-xs font-semibold uppercase tracking-wide text-primary">
           Projeção com 100% do CDI
         </Text>
-        <Text className="mt-2 text-[15px] leading-5 text-ink">
+        <Text className="mt-2 text-[15px] leading-5 text-text">
           Com {formatBRL(draft.monthlyContribution)} por mês, você chega ao objetivo em{' '}
-          <Text className="font-extrabold text-brand">
+          <Text className="font-extrabold text-primary">
             {Number.isFinite(months) ? `${months} meses` : 'um prazo indefinido'}
           </Text>
           .

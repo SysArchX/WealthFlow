@@ -14,7 +14,8 @@ const SCHEMA = `
     monthly_contribution REAL NOT NULL DEFAULT 0,
     annual_rate REAL NOT NULL DEFAULT 0.10,
     theme_mode TEXT NOT NULL DEFAULT 'system',
-    onboarded INTEGER NOT NULL DEFAULT 0
+    onboarded INTEGER NOT NULL DEFAULT 0,
+    savings_commitment_accepted INTEGER NOT NULL DEFAULT 0
   );
 
   CREATE TABLE IF NOT EXISTS goals (
@@ -61,6 +62,14 @@ export function getDatabase(): Promise<SQLite.SQLiteDatabase> {
       .then(async (database) => {
         await database.execAsync(SCHEMA);
         await database.runAsync('INSERT OR IGNORE INTO profile (id) VALUES (1)');
+
+        // Bancos criados antes da etapa de compromisso recebem a coluna aqui.
+        const columns = await database.getAllAsync<{ name: string }>('PRAGMA table_info(profile)');
+        if (!columns.some((column) => column.name === 'savings_commitment_accepted')) {
+          await database.runAsync(
+            'ALTER TABLE profile ADD COLUMN savings_commitment_accepted INTEGER NOT NULL DEFAULT 0',
+          );
+        }
         return database;
       })
       .catch((error: unknown) => {

@@ -1,3 +1,4 @@
+import { COLORS } from '../../theme/palette';
 import { useState } from 'react';
 import { Alert, Pressable, Text, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
@@ -57,16 +58,16 @@ export function ProfileScreen() {
     <AppScreen title="Perfil e ajustes" subtitle="Seu plano, suas regras">
       <Card className="mb-4 p-5">
         <View className="flex-row items-center gap-3">
-          <View className="h-12 w-12 items-center justify-center rounded-2xl bg-brand/15">
-            <Text className="text-lg font-black text-brand">
+          <View className="h-12 w-12 items-center justify-center rounded-2xl bg-primary/15">
+            <Text className="text-lg font-black text-primary">
               {(profile.name.trim()[0] ?? 'W').toUpperCase()}
             </Text>
           </View>
           <View className="flex-1">
-            <Text className="text-[17px] font-extrabold text-ink">
+            <Text className="text-[17px] font-extrabold text-text">
               {profile.name.trim() || 'Seu perfil'}
             </Text>
-            <Text className="text-xs text-muted">
+            <Text className="text-xs text-secondary">
               Renda planejada: {formatBRL(profile.monthlyIncome + profile.extras)}
             </Text>
           </View>
@@ -80,27 +81,27 @@ export function ProfileScreen() {
           onPress={() => navigation.navigate('GoalEditor')}
           className="flex-row items-center gap-3 py-1"
         >
-          <View className="h-10 w-10 items-center justify-center rounded-xl bg-brand/15">
-            <Target size={18} color="#10B981" />
+          <View className="h-10 w-10 items-center justify-center rounded-xl bg-primary/15">
+            <Target size={18} color={COLORS.primary} />
           </View>
           <View className="flex-1">
-            <Text className="text-sm font-bold text-ink">{goal?.title ?? 'Sem meta definida'}</Text>
-            <Text className="text-[11px] text-muted">
+            <Text className="text-sm font-bold text-text">{goal?.title ?? 'Sem meta definida'}</Text>
+            <Text className="text-[11px] text-secondary">
               {goal ? `${formatBRL(goal.targetAmount)} em ${goal.deadlineMonths} meses` : 'Crie uma meta'}
             </Text>
           </View>
-          <Pencil size={16} color="#94A3B8" />
+          <Pencil size={16} color={COLORS.secondary} />
         </Pressable>
 
         <View className="my-3 h-px bg-line" />
 
         <View className="flex-row items-center gap-3">
           <View className="h-10 w-10 items-center justify-center rounded-xl bg-accent/15">
-            <Coins size={18} color="#3B82F6" />
+            <Coins size={18} color={COLORS.accent} />
           </View>
           <View className="flex-1">
-            <Text className="text-sm font-bold text-ink">Aporte mensal</Text>
-            <Text className="text-[11px] text-muted">{formatBRL(profile.monthlyContribution)}</Text>
+            <Text className="text-sm font-bold text-text">Aporte mensal</Text>
+            <Text className="text-[11px] text-secondary">{formatBRL(profile.monthlyContribution)}</Text>
           </View>
           <Pressable
             accessibilityRole="button"
@@ -128,8 +129,8 @@ export function ProfileScreen() {
       <SectionTitle title="Aparência" />
       <Card className="mb-4 p-4">
         <View className="mb-2 flex-row items-center gap-2">
-          <MoonStar size={17} color="#94A3B8" />
-          <Text className="text-sm font-bold text-ink">Modo de cores</Text>
+          <MoonStar size={17} color={COLORS.secondary} />
+          <Text className="text-sm font-bold text-text">Modo de cores</Text>
         </View>
         <Segmented
           options={[
@@ -154,10 +155,10 @@ export function ProfileScreen() {
       <Pressable
         accessibilityRole="button"
         onPress={confirmReset}
-        className="mb-4 flex-row items-center justify-center gap-2 rounded-2xl border border-danger/40 py-3.5"
+        className="mb-4 flex-row items-center justify-center gap-2 rounded-2xl border border-destructive/40 py-3.5"
       >
-        <RotateCcw size={17} color="#F43F5E" />
-        <Text className="text-sm font-bold text-danger">Redefinir aplicativo</Text>
+        <RotateCcw size={17} color={COLORS.destructive} />
+        <Text className="text-sm font-bold text-destructive">Redefinir aplicativo</Text>
       </Pressable>
 
       <Pressable
@@ -165,15 +166,15 @@ export function ProfileScreen() {
         onPress={() => navigation.navigate('GoalEditor')}
         className="flex-row items-center justify-center gap-1 py-2"
       >
-        <Text className="text-xs font-semibold text-muted">WealthFlow · versão 1.0.0</Text>
-        <ChevronRight size={13} color="#64748B" />
+        <Text className="text-xs font-semibold text-secondary">WealthFlow · versão 1.0.0</Text>
+        <ChevronRight size={13} color={COLORS.secondary} />
       </Pressable>
     </AppScreen>
   );
 }
 
 function SectionTitle({ title }: { title: string }) {
-  return <Text className="mb-2 mt-2 text-[11px] font-bold uppercase tracking-widest text-muted">{title}</Text>;
+  return <Text className="mb-2 mt-2 text-[11px] font-bold uppercase tracking-widest text-secondary">{title}</Text>;
 }
 
 function InfoRow({
@@ -188,10 +189,10 @@ function InfoRow({
   return (
     <View className="flex-row items-center gap-3">
       <View className="h-9 w-9 items-center justify-center rounded-xl bg-raised">
-        <Icon size={16} color="#94A3B8" />
+        <Icon size={16} color={COLORS.secondary} />
       </View>
-      <Text className="flex-1 text-sm text-ink">{label}</Text>
-      <Text className="max-w-[60%] text-right text-xs font-semibold text-muted">{value}</Text>
+      <Text className="flex-1 text-sm text-text">{label}</Text>
+      <Text className="max-w-[60%] text-right text-xs font-semibold text-secondary">{value}</Text>
     </View>
   );
 }

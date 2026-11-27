@@ -1,3 +1,4 @@
+import { COLORS } from '../../theme/palette';
 import { useState } from 'react';
 import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
@@ -80,7 +81,7 @@ export function GoalEditorScreen() {
         <CurrencyInput label="Valor alvo" value={targetAmount} onChange={setTargetAmount} />
         <CurrencyInput label="Já acumulado" value={currentAmount} onChange={setCurrentAmount} />
 
-        <Text className="mb-2 mt-1 text-[13px] font-semibold text-muted">Prazo desejado</Text>
+        <Text className="mb-2 mt-1 text-[13px] font-semibold text-secondary">Prazo desejado</Text>
         <View className="mb-5 flex-row flex-wrap gap-2">
           {DEADLINES.map((months) => (
             <Pressable
@@ -88,23 +89,23 @@ export function GoalEditorScreen() {
               accessibilityRole="button"
               onPress={() => setDeadlineMonths(months)}
               className={`rounded-full px-3.5 py-2 ${
-                deadlineMonths === months ? 'bg-brand' : 'bg-raised'
+                deadlineMonths === months ? 'bg-primary' : 'bg-raised'
               }`}
             >
-              <Text className={`text-xs font-bold ${deadlineMonths === months ? 'text-white' : 'text-muted'}`}>
+              <Text className={`text-xs font-bold ${deadlineMonths === months ? 'text-on-accent' : 'text-secondary'}`}>
                 {months >= 12 ? `${months / 12} ${months === 12 ? 'ano' : 'anos'}` : `${months}m`}
               </Text>
             </Pressable>
           ))}
         </View>
 
-        <View className="mb-5 rounded-2xl border border-brand/30 bg-brand/10 p-4">
-          <Text className="text-xs text-muted">No ritmo atual</Text>
-          <Text className="mt-1 text-[15px] font-bold text-ink">
+        <View className="mb-5 rounded-2xl border border-primary/30 bg-primary/10 p-4">
+          <Text className="text-xs text-secondary">No ritmo atual</Text>
+          <Text className="mt-1 text-[15px] font-bold text-text">
             {Number.isFinite(projectedMonths) ? `${projectedMonths} meses` : 'Sem previsão'}
           </Text>
-          <Text className="mt-2 text-xs text-muted">Para chegar no prazo</Text>
-          <Text className="mt-1 text-[15px] font-extrabold text-brand">
+          <Text className="mt-2 text-xs text-secondary">Para chegar no prazo</Text>
+          <Text className="mt-1 text-[15px] font-extrabold text-primary">
             {formatBRL(required)}/mês
           </Text>
         </View>
@@ -113,10 +114,10 @@ export function GoalEditorScreen() {
           <Pressable
             accessibilityRole="button"
             onPress={remove}
-            className="flex-row items-center justify-center gap-2 rounded-2xl bg-danger/10 py-3.5"
+            className="flex-row items-center justify-center gap-2 rounded-2xl bg-destructive/10 py-3.5"
           >
-            <Trash2 size={17} color="#F43F5E" />
-            <Text className="text-sm font-bold text-danger">Remover meta</Text>
+            <Trash2 size={17} color={COLORS.destructive} />
+            <Text className="text-sm font-bold text-destructive">Remover meta</Text>
           </Pressable>
         ) : null}
       </ScrollView>

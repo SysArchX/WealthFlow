@@ -1,8 +1,9 @@
+import { COLORS } from '../../theme/palette';
 import { useMemo } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useNavigation } from '@react-navigation/native';
-import { ArrowDownLeft, ArrowUpRight, BellRing, ChevronRight, Plus } from 'lucide-react-native';
+import { ArrowDownLeft, ArrowUpRight, BellRing, ChevronRight, Plus, Wallet } from 'lucide-react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Card } from '../../components/ui/Card';
 import { GoalCard } from '../../components/goal/GoalCard';
@@ -63,7 +64,7 @@ export function DashboardScreen() {
   const firstName = profile.name.split(' ')[0] || 'você';
 
   return (
-    <SafeAreaView className="flex-1 bg-canvas" edges={['top', 'bottom']}>
+    <SafeAreaView className="flex-1 bg-background" edges={['top', 'bottom']}>
       <ScrollView
         className="flex-1"
         contentContainerStyle={{ paddingBottom: 32 }}
@@ -72,8 +73,8 @@ export function DashboardScreen() {
         <View className="px-5 pt-3">
           <View className="mb-4 flex-row items-center justify-between">
             <View>
-              <Text className="text-[13px] text-muted">{greeting()}, {firstName}</Text>
-              <Text className="text-[23px] font-black text-ink">Seu painel</Text>
+              <Text className="text-[13px] text-secondary">{greeting()}, {firstName}</Text>
+              <Text className="text-[23px] font-black text-text">Seu painel</Text>
             </View>
             <Pressable
               accessibilityRole="button"
@@ -84,39 +85,48 @@ export function DashboardScreen() {
               }}
               className="h-10 w-10 items-center justify-center rounded-full bg-raised"
             >
-              <BellRing size={19} color="#94A3B8" />
+              <BellRing size={19} color={COLORS.secondary} />
             </Pressable>
           </View>
 
           <LinearGradient
-            colors={['#0F766E', '#1D4ED8']}
+            colors={[COLORS.primary, COLORS.accent]}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
             className="rounded-card p-5"
           >
-            <Text className="text-xs font-semibold text-white/75">Saldo livre no mês</Text>
-            <Text className="mt-1 text-[32px] font-black text-white">{formatBRL(balance)}</Text>
+            <Text className="text-xs font-semibold text-on-accent/75">Saldo livre no mês</Text>
+            <Text className="mt-1 text-[32px] font-black text-on-accent">{formatBRL(balance)}</Text>
+            <View className="mt-3 flex-row items-center justify-between border-t border-on-accent/20 pt-3">
+              <View className="flex-row items-center gap-2">
+                <Wallet size={16} color={COLORS.onAccent} strokeWidth={2.2} />
+                <Text className="text-[12px] font-semibold text-on-accent/80">Salário mensal</Text>
+              </View>
+              <Text className="text-[15px] font-extrabold text-on-accent">
+                {formatBRL(profile.monthlyIncome)}
+              </Text>
+            </View>
             <View className="mt-4 flex-row gap-3">
-              <View className="flex-1 rounded-2xl bg-white/10 p-3">
+              <View className="flex-1 rounded-2xl bg-on-accent/10 p-3">
                 <View className="flex-row items-center gap-1.5">
-                  <ArrowDownLeft size={14} color="#6EE7B7" />
-                  <Text className="text-[11px] text-white/80">Receitas</Text>
+                  <ArrowDownLeft size={14} color={COLORS.onAccent} />
+                  <Text className="text-[11px] text-on-accent/80">Receitas</Text>
                 </View>
-                <Text className="mt-1 text-[15px] font-bold text-white">
+                <Text className="mt-1 text-[15px] font-bold text-on-accent">
                   {formatBRL(profile.monthlyIncome + profile.extras + summary.income)}
                 </Text>
               </View>
-              <View className="flex-1 rounded-2xl bg-white/10 p-3">
+              <View className="flex-1 rounded-2xl bg-on-accent/10 p-3">
                 <View className="flex-row items-center gap-1.5">
-                  <ArrowUpRight size={14} color="#FDA4AF" />
-                  <Text className="text-[11px] text-white/80">Despesas</Text>
+                  <ArrowUpRight size={14} color={COLORS.onAccent} />
+                  <Text className="text-[11px] text-on-accent/80">Despesas</Text>
                 </View>
-                <Text className="mt-1 text-[15px] font-bold text-white">
+                <Text className="mt-1 text-[15px] font-bold text-on-accent">
                   {formatBRL(summary.expense)}
                 </Text>
               </View>
             </View>
-            <Text className="mt-3 text-[11px] text-white/70">
+            <Text className="mt-3 text-[11px] text-on-accent/70">
               Contas em aberto: {formatBRL(billsTotal - recurring.filter((item) => recurringStatus(item) === 'paid').reduce((sum, item) => sum + item.amount, 0))}
             </Text>
           </LinearGradient>
@@ -131,8 +141,8 @@ export function DashboardScreen() {
             </View>
           ) : (
             <Card className="mt-5 p-5">
-              <Text className="text-base font-bold text-ink">Defina sua primeira meta</Text>
-              <Text className="mt-1 text-sm text-muted">Seu painel fica muito mais poderoso com um objetivo.</Text>
+              <Text className="text-base font-bold text-text">Defina sua primeira meta</Text>
+              <Text className="mt-1 text-sm text-secondary">Seu painel fica muito mais poderoso com um objetivo.</Text>
             </Card>
           )}
 
@@ -151,30 +161,30 @@ export function DashboardScreen() {
           ) : null}
 
           <View className="mt-5 flex-row items-center justify-between">
-            <Text className="text-lg font-extrabold text-ink">Gastos por categoria</Text>
-            <Text className="text-xs text-muted">neste mês</Text>
+            <Text className="text-lg font-extrabold text-text">Gastos por categoria</Text>
+            <Text className="text-xs text-secondary">neste mês</Text>
           </View>
           <Card className="mt-3 p-4">
             <SpendingDonut slices={slices} total={summary.expense} />
           </Card>
 
           <View className="mt-5 flex-row items-center justify-between">
-            <Text className="text-lg font-extrabold text-ink">Evolução do patrimônio</Text>
+            <Text className="text-lg font-extrabold text-text">Evolução do patrimônio</Text>
             <View className="flex-row items-center gap-1.5">
-              <View className="h-2 w-2 rounded-full bg-brand" />
-              <Text className="text-xs text-muted">projeção</Text>
+              <View className="h-2 w-2 rounded-full bg-primary" />
+              <Text className="text-xs text-secondary">projeção</Text>
             </View>
           </View>
           <Card className="mt-3 p-4">
             {series.length > 0 ? (
               <WealthChart points={series} />
             ) : (
-              <Text className="py-10 text-center text-sm text-muted">Defina uma meta para ver a curva.</Text>
+              <Text className="py-10 text-center text-sm text-secondary">Defina uma meta para ver a curva.</Text>
             )}
           </Card>
 
           <View className="mt-5 flex-row items-center justify-between">
-            <Text className="text-lg font-extrabold text-ink">Próximas contas</Text>
+            <Text className="text-lg font-extrabold text-text">Próximas contas</Text>
             <Pressable
               accessibilityRole="button"
               onPress={() => {
@@ -183,8 +193,8 @@ export function DashboardScreen() {
               }}
               className="flex-row items-center gap-1"
             >
-              <Text className="text-xs font-bold text-brand">Ver todas</Text>
-              <ChevronRight size={14} color="#10B981" />
+              <Text className="text-xs font-bold text-primary">Ver todas</Text>
+              <ChevronRight size={14} color={COLORS.primary} />
             </Pressable>
           </View>
           <Card className="mt-3">
@@ -206,15 +216,15 @@ export function DashboardScreen() {
                     className={`flex-row items-center gap-3 px-4 py-3.5 ${index > 0 ? 'border-t border-line' : ''}`}
                   >
                     <View className="h-10 w-10 items-center justify-center rounded-2xl bg-raised">
-                      <ServiceIcon iconKey={item.iconKey} size={18} color="#94A3B8" />
+                      <ServiceIcon iconKey={item.iconKey} size={18} color={COLORS.secondary} />
                     </View>
                     <View className="flex-1">
-                      <Text className="text-sm font-bold text-ink">{item.name}</Text>
-                      <Text className="text-[11px] text-muted">
+                      <Text className="text-sm font-bold text-text">{item.name}</Text>
+                      <Text className="text-[11px] text-secondary">
                         {formatDateBR(item.nextDueDate)} · {status === 'paid' ? 'paga' : days <= 0 ? 'vencida' : `${days}d`}
                       </Text>
                     </View>
-                    <Text className="text-sm font-bold text-ink">{formatBRL(item.amount)}</Text>
+                    <Text className="text-sm font-bold text-text">{formatBRL(item.amount)}</Text>
                     <StatusBadge status={status} />
                   </Pressable>
                 );
@@ -227,8 +237,8 @@ export function DashboardScreen() {
             onPress={() => navigation.navigate('TransactionForm', { type: 'expense' })}
             className="mt-5 flex-row items-center justify-center gap-2 rounded-2xl border border-dashed border-line py-4"
           >
-            <Plus size={17} color="#94A3B8" />
-            <Text className="text-sm font-semibold text-muted">Registrar um lançamento</Text>
+            <Plus size={17} color={COLORS.secondary} />
+            <Text className="text-sm font-semibold text-secondary">Registrar um lançamento</Text>
           </Pressable>
         </View>
       </ScrollView>

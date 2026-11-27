@@ -1,3 +1,4 @@
+import { COLORS } from '../../theme/palette';
 import { Text, View } from 'react-native';
 import { Check, PartyPopper } from 'lucide-react-native';
 import { monthsToGoal, requiredMonthlyContribution } from '../../lib/compound';
@@ -17,11 +18,11 @@ export function ReviewStep({ draft }: { draft: OnboardingDraft }) {
 
   return (
     <View>
-      <View className="mb-6 h-16 w-16 items-center justify-center rounded-3xl bg-brand/15">
-        <PartyPopper size={30} color="#10B981" strokeWidth={2} />
+      <View className="mb-6 h-16 w-16 items-center justify-center rounded-3xl bg-primary/15">
+        <PartyPopper size={30} color={COLORS.primary} strokeWidth={2} />
       </View>
-      <Text className="text-[28px] font-black text-ink">Seu plano está pronto</Text>
-      <Text className="mt-2 text-sm leading-5 text-muted">
+      <Text className="text-[28px] font-black text-text">Seu plano está pronto</Text>
+      <Text className="mt-2 text-sm leading-5 text-secondary">
         Confira antes de ativar seu WealthFlow.
       </Text>
 
@@ -34,14 +35,14 @@ export function ReviewStep({ draft }: { draft: OnboardingDraft }) {
         <Row label="Contas recorrentes" value={formatBRL(billsTotal)} />
       </View>
 
-      <View className="mt-6 rounded-2xl border border-brand/30 bg-brand/10 p-4">
-        <Text className="text-xs font-semibold uppercase tracking-wide text-brand">
+      <View className="mt-6 rounded-2xl border border-primary/30 bg-primary/10 p-4">
+        <Text className="text-xs font-semibold uppercase tracking-wide text-primary">
           Seu motor de metas
         </Text>
-        <Text className="mt-2 text-sm leading-5 text-ink">
-          No ritmo atual: <Text className="font-bold text-brand">{Number.isFinite(months) ? `${months} meses` : 'sem previsão'}</Text>.
+        <Text className="mt-2 text-sm leading-5 text-text">
+          No ritmo atual: <Text className="font-bold text-primary">{Number.isFinite(months) ? `${months} meses` : 'sem previsão'}</Text>.
           {' '}Para chegar em {draft.deadlineMonths} meses:{' '}
-          <Text className="font-bold text-brand">{formatBRL(required)}/mês</Text>.
+          <Text className="font-bold text-primary">{formatBRL(required)}/mês</Text>.
         </Text>
       </View>
     </View>
@@ -50,11 +51,11 @@ export function ReviewStep({ draft }: { draft: OnboardingDraft }) {
 
 function Row({ label, value }: { label: string; value: string }) {
   return (
-    <View className="flex-row items-center justify-between rounded-2xl bg-surface px-4 py-3.5">
-      <Text className="text-xs text-muted">{label}</Text>
+    <View className="flex-row items-center justify-between rounded-2xl bg-card px-4 py-3.5">
+      <Text className="text-xs text-secondary">{label}</Text>
       <View className="max-w-[62%] flex-row items-center gap-1.5">
-        <Check size={13} color="#10B981" />
-        <Text numberOfLines={1} className="text-right text-[13px] font-bold text-ink">
+        <Check size={13} color={COLORS.primary} />
+        <Text numberOfLines={1} className="text-right text-[13px] font-bold text-text">
           {value}
         </Text>
       </View>

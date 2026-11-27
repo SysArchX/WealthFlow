@@ -1,38 +1,67 @@
+/**
+ * Paleta única do WealthFlow.
+ *
+ * Todas as cores usadas na interface vêm daqui. Os nomes semânticos são
+ * espelhados por variáveis CSS em global.css e por tokens no Tailwind.
+ */
 export interface AppPalette {
-  canvas: string;
-  surface: string;
+  background: string;
+  primary: string;
+  accent: string;
+  card: string;
   raised: string;
   line: string;
+  text: string;
+  secondary: string;
+  destructive: string;
+  /** Texto e ícones sobre primary/accent: sempre preto. */
+  onAccent: string;
+  gradientStart: string;
+  gradientEnd: string;
+
+  // Aliases mantidos para os componentes existentes.
+  canvas: string;
+  surface: string;
   ink: string;
   muted: string;
   brand: string;
-  accent: string;
   danger: string;
   warning: string;
 }
 
-export const DARK_PALETTE: AppPalette = {
-  canvas: '#0A0E17',
-  surface: '#131B2E',
-  raised: '#1B2640',
-  line: '#1E293B',
-  ink: '#F8FAFC',
-  muted: '#94A3B8',
-  brand: '#10B981',
-  accent: '#3B82F6',
-  danger: '#F43F5E',
-  warning: '#F59E0B',
+const background = '#000000';
+const primary = '#00FA9A';
+const accent = '#7FFFD4';
+const card = '#0D0D0D';
+const raised = '#141414';
+const line = '#1F1F1F';
+const text = '#F5F5F5';
+const secondary = '#8A8A8A';
+const destructive = '#FF5C7A';
+const onAccent = '#000000';
+
+export const PALETTE: AppPalette = {
+  background,
+  primary,
+  accent,
+  card,
+  raised,
+  line,
+  text,
+  secondary,
+  destructive,
+  onAccent,
+  gradientStart: primary,
+  gradientEnd: accent,
+  canvas: background,
+  surface: card,
+  ink: text,
+  muted: secondary,
+  brand: primary,
+  danger: destructive,
+  warning: accent,
 };
 
-export const LIGHT_PALETTE: AppPalette = {
-  canvas: '#F5F7FB',
-  surface: '#FFFFFF',
-  raised: '#F1F5F9',
-  line: '#E2E8F0',
-  ink: '#0F172A',
-  muted: '#64748B',
-  brand: '#059669',
-  accent: '#2563EB',
-  danger: '#E11D48',
-  warning: '#D97706',
-};
+export const COLORS = PALETTE;
+export const DARK_PALETTE = PALETTE;
+export const LIGHT_PALETTE = PALETTE;

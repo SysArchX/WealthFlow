@@ -1,3 +1,4 @@
+import { COLORS } from '../../theme/palette';
 import { useMemo } from 'react';
 import { Alert, Pressable, Text, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
@@ -47,21 +48,21 @@ export function RecurringScreen() {
           accessibilityRole="button"
           accessibilityLabel="Adicionar conta"
           onPress={() => navigation.navigate('RecurringForm')}
-          className="h-10 w-10 items-center justify-center rounded-full bg-brand"
+          className="h-10 w-10 items-center justify-center rounded-full bg-primary"
         >
-          <Plus size={21} color="#FFFFFF" strokeWidth={2.5} />
+          <Plus size={21} color={COLORS.onAccent} strokeWidth={2.5} />
         </Pressable>
       }
     >
       <Card className="mb-4 p-4">
         <View className="flex-row items-center justify-between">
           <View>
-            <Text className="text-[11px] text-muted">Compromisso mensal</Text>
-            <Text className="mt-1 text-[24px] font-black text-ink">{formatBRL(total)}</Text>
+            <Text className="text-[11px] text-secondary">Compromisso mensal</Text>
+            <Text className="mt-1 text-[24px] font-black text-text">{formatBRL(total)}</Text>
           </View>
           <View className="items-end">
-            <Text className="text-[11px] text-muted">Atrasadas</Text>
-            <Text className={`mt-1 text-[20px] font-black ${overdue > 0 ? 'text-danger' : 'text-brand'}`}>
+            <Text className="text-[11px] text-secondary">Atrasadas</Text>
+            <Text className={`mt-1 text-[20px] font-black ${overdue > 0 ? 'text-destructive' : 'text-primary'}`}>
               {overdue}
             </Text>
           </View>

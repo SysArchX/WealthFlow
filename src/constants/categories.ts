@@ -1,3 +1,4 @@
+import { COLORS } from '../theme/palette';
 export interface CategoryDefinition {
   id: string;
   label: string;
@@ -5,21 +6,21 @@ export interface CategoryDefinition {
 }
 
 export const EXPENSE_CATEGORIES: CategoryDefinition[] = [
-  { id: 'moradia', label: 'Moradia', color: '#F59E0B' },
-  { id: 'alimentacao', label: 'Alimentação', color: '#10B981' },
-  { id: 'transporte', label: 'Transporte', color: '#3B82F6' },
-  { id: 'assinaturas', label: 'Assinaturas', color: '#8B5CF6' },
-  { id: 'saude', label: 'Saúde', color: '#F43F5E' },
-  { id: 'educacao', label: 'Educação', color: '#06B6D4' },
-  { id: 'lazer', label: 'Lazer', color: '#EC4899' },
-  { id: 'outros', label: 'Outros', color: '#64748B' },
+  { id: 'moradia', label: 'Moradia', color: COLORS.accent },
+  { id: 'alimentacao', label: 'Alimentação', color: COLORS.primary },
+  { id: 'transporte', label: 'Transporte', color: COLORS.accent },
+  { id: 'assinaturas', label: 'Assinaturas', color: COLORS.accent },
+  { id: 'saude', label: 'Saúde', color: COLORS.destructive },
+  { id: 'educacao', label: 'Educação', color: COLORS.accent },
+  { id: 'lazer', label: 'Lazer', color: COLORS.primary },
+  { id: 'outros', label: 'Outros', color: COLORS.secondary },
 ];
 
 export const INCOME_CATEGORIES: CategoryDefinition[] = [
-  { id: 'salario', label: 'Salário', color: '#10B981' },
-  { id: 'extras', label: 'Extras', color: '#3B82F6' },
-  { id: 'investimentos', label: 'Investimentos', color: '#8B5CF6' },
-  { id: 'outros', label: 'Outros', color: '#64748B' },
+  { id: 'salario', label: 'Salário', color: COLORS.primary },
+  { id: 'extras', label: 'Extras', color: COLORS.accent },
+  { id: 'investimentos', label: 'Investimentos', color: COLORS.accent },
+  { id: 'outros', label: 'Outros', color: COLORS.secondary },
 ];
 
 const ALL_CATEGORIES = [...EXPENSE_CATEGORIES, ...INCOME_CATEGORIES];
@@ -29,5 +30,5 @@ export function categoryLabel(id: string): string {
 }
 
 export function categoryColor(id: string): string {
-  return ALL_CATEGORIES.find((category) => category.id === id)?.color ?? '#64748B';
+  return ALL_CATEGORIES.find((category) => category.id === id)?.color ?? COLORS.secondary;
 }

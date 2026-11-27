@@ -11,6 +11,8 @@ export interface Profile {
   annualRate: number;
   themeMode: ThemePreference;
   onboarded: boolean;
+  /** Confirmação da etapa de compromisso de poupança. */
+  savingsCommitmentAccepted: boolean;
 }
 
 export interface Goal {
@@ -61,4 +63,5 @@ export const DEFAULT_PROFILE: Profile = {
   annualRate: 0.1,
   themeMode: 'system',
   onboarded: false,
+  savingsCommitmentAccepted: false,
 };

@@ -1,3 +1,4 @@
+import { COLORS } from '../../theme/palette';
 import { useState } from 'react';
 import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -14,10 +15,11 @@ import { IncomeStep } from './IncomeStep';
 import { GoalStep } from './GoalStep';
 import { ContributionStep } from './ContributionStep';
 import { SubscriptionsStep } from './SubscriptionsStep';
+import { CommitmentStep } from './CommitmentStep';
 import { ReviewStep } from './ReviewStep';
 import { INITIAL_DRAFT, type OnboardingDraft } from './types';
 
-const TOTAL_STEPS = 6;
+const TOTAL_STEPS = 7;
 
 export function OnboardingNavigator() {
   const [step, setStep] = useState(0);
@@ -39,6 +41,9 @@ export function OnboardingNavigator() {
     }
     if (step === 3 && draft.monthlyContribution <= 0) {
       return 'Informe quanto você consegue poupar por mês (pode ser R$ 1,00).';
+    }
+    if (step === 5 && !draft.savingsCommitmentAccepted) {
+      return 'Confirme a leitura do compromisso de poupança para continuar.';
     }
     return null;
   };
@@ -66,6 +71,7 @@ export function OnboardingNavigator() {
           monthlyIncome: draft.monthlyIncome,
           extras: draft.extras,
           monthlyContribution: draft.monthlyContribution,
+          savingsCommitmentAccepted: draft.savingsCommitmentAccepted,
         },
         goal: {
           title: draft.dream.trim(),
@@ -96,14 +102,14 @@ export function OnboardingNavigator() {
 
   if (step === 0) {
     return (
-      <SafeAreaView className="flex-1 bg-canvas" edges={['top', 'bottom']}>
+      <SafeAreaView className="flex-1 bg-background" edges={['top', 'bottom']}>
         <WelcomeStep onNext={next} />
       </SafeAreaView>
     );
   }
 
   return (
-    <SafeAreaView className="flex-1 bg-canvas" edges={['top', 'bottom']}>
+    <SafeAreaView className="flex-1 bg-background" edges={['top', 'bottom']}>
       <View className="px-5 pt-3">
         <View className="mb-3 flex-row items-center justify-between">
           <Pressable
@@ -115,9 +121,9 @@ export function OnboardingNavigator() {
             }}
             className="h-9 w-9 items-center justify-center rounded-full bg-raised"
           >
-            <ArrowLeft size={19} color="#94A3B8" />
+            <ArrowLeft size={19} color={COLORS.secondary} />
           </Pressable>
-          <Text className="text-xs font-bold text-muted">
+          <Text className="text-xs font-bold text-secondary">
             Etapa {step + 1} de {TOTAL_STEPS}
           </Text>
           <View className="w-9" />
@@ -135,12 +141,26 @@ export function OnboardingNavigator() {
         {step === 2 ? <GoalStep draft={draft} onChange={patch} /> : null}
         {step === 3 ? <ContributionStep draft={draft} onChange={patch} /> : null}
         {step === 4 ? <SubscriptionsStep draft={draft} onChange={patch} /> : null}
-        {step === 5 ? <ReviewStep draft={draft} /> : null}
+        {step === 5 ? (
+          <CommitmentStep
+            monthlyContribution={draft.monthlyContribution}
+            goalTitle={draft.dream}
+            accepted={draft.savingsCommitmentAccepted}
+            onToggle={(accepted) => patch({ savingsCommitmentAccepted: accepted })}
+          />
+        ) : null}
+        {step === 6 ? <ReviewStep draft={draft} /> : null}
       </ScrollView>
 
       <View className="border-t border-line px-5 py-3">
         <PrimaryButton
-          label={step === TOTAL_STEPS - 1 ? 'Ativar meu WealthFlow' : 'Continuar'}
+          label={
+            step === TOTAL_STEPS - 1
+              ? 'Ativar meu WealthFlow'
+              : step === 5
+                ? 'Confirmar compromisso'
+                : 'Continuar'
+          }
           icon={ArrowRight}
           onPress={next}
           loading={saving}

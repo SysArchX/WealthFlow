@@ -1,10 +1,11 @@
+import { COLORS } from '../../theme/palette';
 import { useEffect, useMemo } from 'react';
 import { Animated, View } from 'react-native';
 
 /** Barra de progresso com animação nativa e valor limitado a 0..1. */
 export function Progress({
   value,
-  color = '#10B981',
+  color = COLORS.primary,
   className = '',
 }: {
   value: number;

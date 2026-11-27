@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   android:
@@ -161,3 +161,50 @@ jobs:
             WealthFlow.ipa.sha256
           if-no-files-found: error
           retention-days: 90
+
+  release:
+    name: Publicar Release
+    needs: [android, ios]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Baixar artefatos
+        uses: actions/download-artifact@v4
+        with:
+          pattern: WealthFlow-*
+          path: release-assets
+          merge-multiple: true
+
+      - name: Publicar Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eux
+          VERSION="v$(node -p "require('./package.json').version")"
+          TITLE="WealthFlow ${VERSION#v}"
+
+          cat > RELEASE_NOTES.md <<EOF
+          WealthFlow ${VERSION#v}
+
+          Pacotes gerados diretamente nos runners do GitHub Actions, sem EAS.
+
+          - WealthFlow.apk: build Android release.
+          - WealthFlow.ipa: build iOS sem assinatura. Re-assine com Apple ID antes de instalar em um dispositivo.
+          - SHA256SUMS.txt: conferência de integridade dos binários.
+
+          Cada push na branch main atualiza esta Release com os binários mais recentes.
+          EOF
+
+          (cd release-assets && shasum -a 256 WealthFlow.apk WealthFlow.ipa > SHA256SUMS.txt)
+
+          ASSETS="release-assets/WealthFlow.apk release-assets/WealthFlow.apk.sha256 release-assets/WealthFlow.ipa release-assets/WealthFlow.ipa.sha256 release-assets/SHA256SUMS.txt"
+
+          if gh release view "$VERSION" >/dev/null 2>&1; then
+            gh release upload "$VERSION" $ASSETS --clobber
+          else
+            gh release create "$VERSION" $ASSETS --title "$TITLE" --notes-file RELEASE_NOTES.md
+          fi

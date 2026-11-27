@@ -1,3 +1,4 @@
+import { COLORS } from '../../theme/palette';
 import type { ReactNode } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
@@ -41,19 +42,19 @@ export function AppScreen({
             style={({ pressed }) => ({ opacity: pressed ? 0.5 : 1 })}
             className="h-10 w-10 items-center justify-center rounded-full bg-raised"
           >
-            <ChevronLeft size={22} color="#94A3B8" strokeWidth={2.4} />
+            <ChevronLeft size={22} color={COLORS.secondary} strokeWidth={2.4} />
           </Pressable>
         ) : null}
         <View className="flex-1">
-          {title ? <Text className="text-[22px] font-extrabold text-ink">{title}</Text> : null}
-          {subtitle ? <Text className="mt-0.5 text-[13px] text-muted">{subtitle}</Text> : null}
+          {title ? <Text className="text-[22px] font-extrabold text-text">{title}</Text> : null}
+          {subtitle ? <Text className="mt-0.5 text-[13px] text-secondary">{subtitle}</Text> : null}
         </View>
         {headerRight}
       </View>
     ) : null;
 
   return (
-    <SafeAreaView className="flex-1 bg-canvas" edges={['top', 'bottom']}>
+    <SafeAreaView className="flex-1 bg-background" edges={['top', 'bottom']}>
       {header ? <View className="px-5 pt-2">{header}</View> : null}
       {scroll ? (
         <ScrollView
@@ -67,7 +68,7 @@ export function AppScreen({
       ) : (
         <View className="flex-1 px-5">{children}</View>
       )}
-      {footer ? <View className="border-t border-line bg-canvas px-5 py-3">{footer}</View> : null}
+      {footer ? <View className="border-t border-line bg-background px-5 py-3">{footer}</View> : null}
     </SafeAreaView>
   );
 }

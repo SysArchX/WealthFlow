@@ -9,6 +9,7 @@ export interface OnboardingDraft {
   deadlineMonths: number;
   /** key do serviço -> valor mensal informado pelo usuário. */
   selected: Record<string, number>;
+  savingsCommitmentAccepted: boolean;
 }
 
 export const INITIAL_DRAFT: OnboardingDraft = {
@@ -21,4 +22,5 @@ export const INITIAL_DRAFT: OnboardingDraft = {
   currentAmount: 0,
   deadlineMonths: 24,
   selected: {},
+  savingsCommitmentAccepted: false,
 };

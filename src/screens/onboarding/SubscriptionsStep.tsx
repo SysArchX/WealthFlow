@@ -1,3 +1,4 @@
+import { COLORS } from '../../theme/palette';
 import { Pressable, Text, View } from 'react-native';
 import { Check } from 'lucide-react-native';
 import { CurrencyInput } from '../../components/ui/CurrencyInput';
@@ -26,8 +27,8 @@ export function SubscriptionsStep({
 
   return (
     <View>
-      <Text className="text-[28px] font-black text-ink">O que você paga todo mês?</Text>
-      <Text className="mt-2 text-sm leading-5 text-muted">
+      <Text className="text-[28px] font-black text-text">O que você paga todo mês?</Text>
+      <Text className="mt-2 text-sm leading-5 text-secondary">
         Toque para marcar. Depois ajuste os valores — isso alimenta o simulador de cortes.
       </Text>
 
@@ -42,21 +43,21 @@ export function SubscriptionsStep({
               onPress={() => toggle(preset.key, preset.suggestedAmount)}
               style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}
               className={`w-[46%] flex-row items-center gap-2.5 rounded-2xl border p-3 ${
-                active ? 'border-brand bg-brand/10' : 'border-line bg-surface'
+                active ? 'border-primary bg-primary/10' : 'border-line bg-card'
               }`}
             >
-              <ServiceIcon iconKey={preset.key} color={active ? '#10B981' : '#94A3B8'} />
+              <ServiceIcon iconKey={preset.key} color={active ? COLORS.primary : COLORS.secondary} />
               <View className="min-w-0 flex-1">
-                <Text numberOfLines={1} className="text-[13px] font-bold text-ink">
+                <Text numberOfLines={1} className="text-[13px] font-bold text-text">
                   {preset.label}
                 </Text>
-                <Text className="text-[10px] text-muted">
+                <Text className="text-[10px] text-secondary">
                   ~ R$ {preset.suggestedAmount.toFixed(2).replace('.', ',')}
                 </Text>
               </View>
               {active ? (
-                <View className="h-5 w-5 items-center justify-center rounded-full bg-brand">
-                  <Check size={13} color="#FFFFFF" strokeWidth={3} />
+                <View className="h-5 w-5 items-center justify-center rounded-full bg-primary">
+                  <Check size={13} color={COLORS.onAccent} strokeWidth={3} />
                 </View>
               ) : null}
             </Pressable>
@@ -66,7 +67,7 @@ export function SubscriptionsStep({
 
       {selectedPresets.length > 0 ? (
         <View className="mt-6">
-          <Text className="mb-3 text-sm font-bold text-ink">Ajuste os valores</Text>
+          <Text className="mb-3 text-sm font-bold text-text">Ajuste os valores</Text>
           {selectedPresets.map((preset) => (
             <CurrencyInput
               key={preset.key}
@@ -78,14 +79,14 @@ export function SubscriptionsStep({
             />
           ))}
           <View className="flex-row items-center justify-between rounded-2xl bg-raised px-4 py-3">
-            <Text className="text-xs text-muted">Total recorrente</Text>
-            <Text className="text-base font-extrabold text-danger">
+            <Text className="text-xs text-secondary">Total recorrente</Text>
+            <Text className="text-base font-extrabold text-destructive">
               {`R$ ${total.toFixed(2).replace('.', ',')}`}
             </Text>
           </View>
         </View>
       ) : (
-        <Text className="mt-6 text-center text-xs text-muted">
+        <Text className="mt-6 text-center text-xs text-secondary">
           Sem assinaturas? Tudo bem, você pode adicionar depois.
         </Text>
       )}

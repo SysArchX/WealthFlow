@@ -6,6 +6,7 @@ import { useFinance } from '../store/FinanceProvider';
 import { usePalette } from '../theme/usePalette';
 import { MainTabs } from './MainTabs';
 import { OnboardingNavigator } from '../screens/onboarding/OnboardingNavigator';
+import { CommitmentGate } from '../screens/onboarding/CommitmentGate';
 import { TransactionFormScreen } from '../screens/transactions/TransactionFormScreen';
 import { RecurringFormScreen } from '../screens/recurring/RecurringFormScreen';
 import { GoalEditorScreen } from '../screens/goals/GoalEditorScreen';
@@ -27,16 +28,21 @@ export function AppNavigator() {
     ...(isDark ? DarkTheme : DefaultTheme),
     colors: {
       ...(isDark ? DarkTheme : DefaultTheme).colors,
-      primary: colors.brand,
-      background: colors.canvas,
-      card: colors.surface,
-      text: colors.ink,
+      primary: colors.primary,
+      background: colors.background,
+      card: colors.card,
+      text: colors.text,
       border: colors.line,
-      notification: colors.danger,
+      notification: colors.destructive,
     },
   };
 
   if (!ready) return null;
+
+  // Usuários já cadastrados também passam pela leitura antes de entrar no painel.
+  if (profile.onboarded && !profile.savingsCommitmentAccepted) {
+    return <CommitmentGate />;
+  }
 
   return (
     <NavigationContainer theme={navigationTheme}>

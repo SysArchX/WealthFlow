@@ -21,14 +21,14 @@ export function WealthChart({ points }: { points: WealthPoint[] }) {
         noOfSections={4}
         xAxisLabelTexts={points.map((point) => point.label)}
         xAxisLabelsVerticalShift={6}
-        yAxisTextStyle={{ color: colors.muted, fontSize: 10 }}
-        xAxisLabelTextStyle={{ color: colors.muted, fontSize: 10 }}
+        yAxisTextStyle={{ color: colors.secondary, fontSize: 10 }}
+        xAxisLabelTextStyle={{ color: colors.secondary, fontSize: 10 }}
         rulesColor={colors.line}
         showVerticalLines={false}
         xAxisColor={colors.line}
         yAxisColor={colors.line}
-        color={colors.brand}
-        dataPointsColor={colors.brand}
+        color={colors.primary}
+        dataPointsColor={colors.accent}
         dataPointsRadius={3}
         thickness={2.5}
         yAxisLabelPrefix="R$"

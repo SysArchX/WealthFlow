@@ -65,9 +65,9 @@ function encodePNG(width, height, pixelAt) {
   ]);
 }
 
-const CANVAS = [10, 14, 23, 255];
-const EMERALD = [16, 185, 129, 255];
-const WHITE = [248, 250, 252, 255];
+const CANVAS = [0, 0, 0, 255];
+const PRIMARY = [0, 250, 154, 255];
+const MARK = [0, 0, 0, 255];
 
 function distanceToSegment(px, py, x1, y1, x2, y2) {
   const dx = x2 - x1;
@@ -100,11 +100,11 @@ function makeMark(centerX, centerY, size, thickness, color) {
 }
 
 function makeIcon(size, circleRadius) {
-  const mark = makeMark(size / 2, size / 2, size * 0.72, size * 0.072, WHITE);
+  const mark = makeMark(size / 2, size / 2, size * 0.72, size * 0.072, MARK);
   const radius = (circleRadius / 1024) * size;
   return (x, y) => {
     const fromCenter = Math.hypot(x - size / 2, y - size / 2);
-    if (fromCenter <= radius) return mark(x, y) ?? EMERALD;
+    if (fromCenter <= radius) return mark(x, y) ?? PRIMARY;
     return CANVAS;
   };
 }
@@ -117,9 +117,9 @@ function write(name, width, height, pixelAt) {
 write('icon.png', 1024, 1024, makeIcon(1024, 306));
 write('adaptive-icon.png', 1024, 1024, makeIcon(1024, 430));
 
-const splashMark = makeMark(621, 1080, 214, 44, WHITE);
+const splashMark = makeMark(621, 1080, 214, 44, MARK);
 write('splash.png', 1242, 2436, (x, y) => {
-  if (Math.hypot(x - 621, y - 1080) <= 170) return splashMark(x, y) ?? EMERALD;
+  if (Math.hypot(x - 621, y - 1080) <= 170) return splashMark(x, y) ?? PRIMARY;
   return CANVAS;
 });
 

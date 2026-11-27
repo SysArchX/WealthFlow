@@ -1,3 +1,4 @@
+import { COLORS } from '../../theme/palette';
 import { useState } from 'react';
 import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
@@ -97,7 +98,7 @@ export function RecurringFormScreen() {
       }
     >
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 20 }}>
-        <Text className="mb-2 mt-1 text-[13px] font-semibold text-muted">Serviço</Text>
+        <Text className="mb-2 mt-1 text-[13px] font-semibold text-secondary">Serviço</Text>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} className="mb-5">
           <Pressable
             accessibilityRole="button"
@@ -106,11 +107,11 @@ export function RecurringFormScreen() {
               setIconKey('outro');
             }}
             className={`mr-2 h-[74px] w-[74px] items-center justify-center rounded-2xl border ${
-              iconKey === 'outro' ? 'border-brand bg-brand/10' : 'border-line bg-surface'
+              iconKey === 'outro' ? 'border-primary bg-primary/10' : 'border-line bg-card'
             }`}
           >
-            <ServiceIcon iconKey="outro" size={20} color={iconKey === 'outro' ? '#10B981' : '#94A3B8'} />
-            <Text className="mt-1.5 text-[10px] font-semibold text-muted">Outro</Text>
+            <ServiceIcon iconKey="outro" size={20} color={iconKey === 'outro' ? COLORS.primary : COLORS.secondary} />
+            <Text className="mt-1.5 text-[10px] font-semibold text-secondary">Outro</Text>
           </Pressable>
           {SUBSCRIPTION_PRESETS.map((preset) => {
             const active = iconKey === preset.key;
@@ -126,11 +127,11 @@ export function RecurringFormScreen() {
                   setCategory(preset.category);
                 }}
                 className={`mr-2 h-[74px] w-[74px] items-center justify-center rounded-2xl border ${
-                  active ? 'border-brand bg-brand/10' : 'border-line bg-surface'
+                  active ? 'border-primary bg-primary/10' : 'border-line bg-card'
                 }`}
               >
-                <ServiceIcon iconKey={preset.key} size={20} color={active ? '#10B981' : '#94A3B8'} />
-                <Text numberOfLines={1} className="mt-1.5 max-w-[64px] text-[10px] font-semibold text-muted">
+                <ServiceIcon iconKey={preset.key} size={20} color={active ? COLORS.primary : COLORS.secondary} />
+                <Text numberOfLines={1} className="mt-1.5 max-w-[64px] text-[10px] font-semibold text-secondary">
                   {preset.label}
                 </Text>
               </Pressable>
@@ -142,9 +143,9 @@ export function RecurringFormScreen() {
         <CurrencyInput label="Valor mensal" value={amount} onChange={setAmount} />
 
         <View className="mb-4">
-          <Text className="mb-2 text-[13px] font-semibold text-muted">Vencimento (dia)</Text>
+          <Text className="mb-2 text-[13px] font-semibold text-secondary">Vencimento (dia)</Text>
           <View className="flex-row gap-2">
-            <View className="flex-1 flex-row flex-wrap gap-1.5 rounded-2xl border border-line bg-surface p-3">
+            <View className="flex-1 flex-row flex-wrap gap-1.5 rounded-2xl border border-line bg-card p-3">
               {[5, 10, 15, 20, 25, 28].map((day) => (
                 <Pressable
                   key={day}
@@ -157,19 +158,19 @@ export function RecurringFormScreen() {
                     dueDay === String(day) ? 'bg-accent' : 'bg-raised'
                   }`}
                 >
-                  <Text className={`text-xs font-bold ${dueDay === String(day) ? 'text-white' : 'text-muted'}`}>
+                  <Text className={`text-xs font-bold ${dueDay === String(day) ? 'text-on-accent' : 'text-secondary'}`}>
                     {day}
                   </Text>
                 </Pressable>
               ))}
             </View>
             <View className="w-20 rounded-2xl border border-line bg-raised px-2 py-3">
-              <Text className="text-center text-[16px] font-bold text-ink">{dueDay}</Text>
+              <Text className="text-center text-[16px] font-bold text-text">{dueDay}</Text>
             </View>
           </View>
         </View>
 
-        <Text className="mb-2 mt-1 text-[13px] font-semibold text-muted">Categoria</Text>
+        <Text className="mb-2 mt-1 text-[13px] font-semibold text-secondary">Categoria</Text>
         <View className="mb-5 flex-row flex-wrap gap-2">
           {EXPENSE_CATEGORIES.map((item) => (
             <Pressable
@@ -177,10 +178,10 @@ export function RecurringFormScreen() {
               accessibilityRole="button"
               onPress={() => setCategory(item.id)}
               className={`rounded-full px-3.5 py-2 ${
-                category === item.id ? 'bg-brand' : 'bg-raised'
+                category === item.id ? 'bg-primary' : 'bg-raised'
               }`}
             >
-              <Text className={`text-xs font-bold ${category === item.id ? 'text-white' : 'text-muted'}`}>
+              <Text className={`text-xs font-bold ${category === item.id ? 'text-on-accent' : 'text-secondary'}`}>
                 {item.label}
               </Text>
             </Pressable>
@@ -191,10 +192,10 @@ export function RecurringFormScreen() {
           <Pressable
             accessibilityRole="button"
             onPress={remove}
-            className="flex-row items-center justify-center gap-2 rounded-2xl bg-danger/10 py-3.5"
+            className="flex-row items-center justify-center gap-2 rounded-2xl bg-destructive/10 py-3.5"
           >
-            <Trash2 size={17} color="#F43F5E" />
-            <Text className="text-sm font-bold text-danger">Remover conta</Text>
+            <Trash2 size={17} color={COLORS.destructive} />
+            <Text className="text-sm font-bold text-destructive">Remover conta</Text>
           </Pressable>
         ) : null}
       </ScrollView>

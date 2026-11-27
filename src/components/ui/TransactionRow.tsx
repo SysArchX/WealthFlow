@@ -1,3 +1,4 @@
+import { COLORS } from '../../theme/palette';
 import { Pressable, Text, View } from 'react-native';
 import { ArrowDownLeft, ArrowUpRight, Trash2 } from 'lucide-react-native';
 import { categoryLabel } from '../../constants/categories';
@@ -28,33 +29,33 @@ export function TransactionRow({
     >
       <View
         className={`h-11 w-11 items-center justify-center rounded-2xl ${
-          income ? 'bg-brand/15' : 'bg-danger/15'
+          income ? 'bg-primary/15' : 'bg-destructive/15'
         }`}
       >
         {income ? (
-          <ArrowDownLeft size={20} color="#10B981" strokeWidth={2.4} />
+          <ArrowDownLeft size={20} color={COLORS.primary} strokeWidth={2.4} />
         ) : (
-          <ArrowUpRight size={20} color="#F43F5E" strokeWidth={2.4} />
+          <ArrowUpRight size={20} color={COLORS.destructive} strokeWidth={2.4} />
         )}
       </View>
       <View className="min-w-0 flex-1">
-        <Text numberOfLines={1} className="text-[15px] font-semibold text-ink">
+        <Text numberOfLines={1} className="text-[15px] font-semibold text-text">
           {transaction.description}
         </Text>
-        <Text className="mt-0.5 text-xs text-muted">
+        <Text className="mt-0.5 text-xs text-secondary">
           {categoryLabel(transaction.category)} · {formatDateBR(transaction.date)}
         </Text>
       </View>
       <View className="items-end">
         <Text
-          className={`text-[15px] font-bold ${income ? 'text-brand' : 'text-ink'}`}
+          className={`text-[15px] font-bold ${income ? 'text-primary' : 'text-text'}`}
         >
           {income ? '+' : '-'} {formatBRL(transaction.amount)}
         </Text>
         {onLongPress ? (
           <View className="mt-1 flex-row items-center gap-1">
-            <Trash2 size={11} color="#64748B" />
-            <Text className="text-[10px] text-muted">segure para editar</Text>
+            <Trash2 size={11} color={COLORS.secondary} />
+            <Text className="text-[10px] text-secondary">segure para editar</Text>
           </View>
         ) : null}
       </View>

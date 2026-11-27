@@ -4,12 +4,12 @@
     "slug": "wealthflow",
     "version": "1.0.0",
     "orientation": "portrait",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "dark",
     "icon": "./assets/icon.png",
     "splash": {
       "image": "./assets/splash.png",
       "resizeMode": "contain",
-      "backgroundColor": "#0A0E17"
+      "backgroundColor": "#000000"
     },
     "assetBundlePatterns": ["**/*"],
     "android": {
@@ -17,14 +17,14 @@
       "permissions": ["VIBRATE"],
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#0A0E17"
+        "backgroundColor": "#000000"
       }
     },
     "ios": {
       "bundleIdentifier": "com.wealthflow.app",
       "supportsTablet": false,
       "infoPlist": {
-        "UIUserInterfaceStyle": "Automatic"
+        "UIUserInterfaceStyle": "Dark"
       }
     },
     "web": {

@@ -1,3 +1,4 @@
+import { COLORS } from '../../theme/palette';
 import {
   Clapperboard,
   Cloud,
@@ -28,7 +29,7 @@ const ICONS: Record<string, LucideIcon> = {
 export function ServiceIcon({
   iconKey,
   size = 22,
-  color = '#10B981',
+  color = COLORS.primary,
 }: {
   iconKey: string;
   size?: number;

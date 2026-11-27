@@ -20,6 +20,7 @@ interface ProfileRow {
   annual_rate: number;
   theme_mode: string;
   onboarded: number;
+  savings_commitment_accepted: number;
 }
 
 interface GoalRow {
@@ -65,6 +66,7 @@ const toProfile = (row: ProfileRow | null): Profile =>
           ? (row.theme_mode as ThemePreference)
           : 'system',
         onboarded: row.onboarded === 1,
+        savingsCommitmentAccepted: row.savings_commitment_accepted === 1,
       }
     : { ...DEFAULT_PROFILE };
 
@@ -121,7 +123,7 @@ export async function saveProfile(profile: Profile): Promise<void> {
   await database.runAsync(
     `UPDATE profile SET
       name = ?, monthly_income = ?, extras = ?, monthly_contribution = ?,
-      annual_rate = ?, theme_mode = ?, onboarded = ?
+      annual_rate = ?, theme_mode = ?, onboarded = ?, savings_commitment_accepted = ?
      WHERE id = 1`,
     profile.name,
     profile.monthlyIncome,
@@ -130,6 +132,7 @@ export async function saveProfile(profile: Profile): Promise<void> {
     profile.annualRate,
     profile.themeMode,
     profile.onboarded ? 1 : 0,
+    profile.savingsCommitmentAccepted ? 1 : 0,
   );
 }
 
@@ -245,7 +248,8 @@ export async function resetAll(): Promise<void> {
     await database.runAsync('DELETE FROM goals');
     await database.runAsync(
       `UPDATE profile SET name = '', monthly_income = 0, extras = 0,
-        monthly_contribution = 0, annual_rate = 0.10, theme_mode = 'system', onboarded = 0
+        monthly_contribution = 0, annual_rate = 0.10, theme_mode = 'system', onboarded = 0,
+        savings_commitment_accepted = 0
        WHERE id = 1`,
     );
   });

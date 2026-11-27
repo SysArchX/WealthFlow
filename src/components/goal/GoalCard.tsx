@@ -1,3 +1,4 @@
+import { COLORS } from '../../theme/palette';
 import { Pressable, Text, View } from 'react-native';
 import { CalendarDays, Pencil, Sparkles, Target } from 'lucide-react-native';
 import { Card } from '../ui/Card';
@@ -37,14 +38,14 @@ export function GoalCard({
   return (
     <Card className="p-5">
       <View className="flex-row items-start gap-3">
-        <View className="h-11 w-11 items-center justify-center rounded-2xl bg-brand/15">
-          <Sparkles size={21} color="#10B981" strokeWidth={2.2} />
+        <View className="h-11 w-11 items-center justify-center rounded-2xl bg-primary/15">
+          <Sparkles size={21} color={COLORS.primary} strokeWidth={2.2} />
         </View>
         <View className="min-w-0 flex-1">
-          <Text className="text-[11px] font-bold uppercase tracking-widest text-brand">
+          <Text className="text-[11px] font-bold uppercase tracking-widest text-primary">
             Seu sonho
           </Text>
-          <Text numberOfLines={2} className="mt-1 text-xl font-extrabold text-ink">
+          <Text numberOfLines={2} className="mt-1 text-xl font-extrabold text-text">
             {goal.title}
           </Text>
         </View>
@@ -57,20 +58,20 @@ export function GoalCard({
           }}
           className="h-9 w-9 items-center justify-center rounded-full bg-raised"
         >
-          <Pencil size={16} color="#94A3B8" />
+          <Pencil size={16} color={COLORS.secondary} />
         </Pressable>
       </View>
 
       <View className="mt-5 flex-row items-end justify-between">
         <View>
-          <Text className="text-xs text-muted">Já acumulado</Text>
-          <Text className="mt-1 text-[22px] font-extrabold text-ink">
+          <Text className="text-xs text-secondary">Já acumulado</Text>
+          <Text className="mt-1 text-[22px] font-extrabold text-text">
             {formatBRL(goal.currentAmount)}
           </Text>
         </View>
         <View className="items-end">
-          <Text className="text-xs text-muted">Meta</Text>
-          <Text className="mt-1 text-[15px] font-bold text-brand">
+          <Text className="text-xs text-secondary">Meta</Text>
+          <Text className="mt-1 text-[15px] font-bold text-primary">
             {formatBRL(goal.targetAmount)}
           </Text>
         </View>
@@ -81,25 +82,25 @@ export function GoalCard({
       <View className="mt-5 flex-row gap-3">
         <View className="flex-1 rounded-2xl bg-raised p-3.5">
           <View className="mb-2 flex-row items-center gap-1.5">
-            <CalendarDays size={14} color="#3B82F6" />
-            <Text className="text-[11px] font-semibold text-muted">Tempo estimado</Text>
+            <CalendarDays size={14} color={COLORS.accent} />
+            <Text className="text-[11px] font-semibold text-secondary">Tempo estimado</Text>
           </View>
           <Text className="text-[15px] font-extrabold text-accent">
             {monthsLabel(metrics.monthsToGoal)}
           </Text>
-          <Text className="mt-1 text-[10px] leading-3 text-muted">
+          <Text className="mt-1 text-[10px] leading-3 text-secondary">
             com seu aporte atual a 10% a.a.
           </Text>
         </View>
         <View className="flex-1 rounded-2xl bg-raised p-3.5">
           <View className="mb-2 flex-row items-center gap-1.5">
-            <Target size={14} color="#10B981" />
-            <Text className="text-[11px] font-semibold text-muted">Para {goal.deadlineMonths}m</Text>
+            <Target size={14} color={COLORS.primary} />
+            <Text className="text-[11px] font-semibold text-secondary">Para {goal.deadlineMonths}m</Text>
           </View>
-          <Text className="text-[15px] font-extrabold text-brand">
+          <Text className="text-[15px] font-extrabold text-primary">
             {formatBRL(metrics.requiredMonthly)}/mês
           </Text>
-          <Text className="mt-1 text-[10px] leading-3 text-muted">
+          <Text className="mt-1 text-[10px] leading-3 text-secondary">
             {shortfall > 0 ? `Faltam ${formatBRL(shortfall)} no prazo` : 'Prazo garantido'}
           </Text>
         </View>

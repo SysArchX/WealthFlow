@@ -9,16 +9,25 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        canvas: 'rgb(var(--wf-canvas) / <alpha-value>)',
-        surface: 'rgb(var(--wf-surface) / <alpha-value>)',
+        background: 'rgb(var(--wf-background) / <alpha-value>)',
+        primary: 'rgb(var(--wf-primary) / <alpha-value>)',
+        accent: 'rgb(var(--wf-accent) / <alpha-value>)',
+        card: 'rgb(var(--wf-card) / <alpha-value>)',
         raised: 'rgb(var(--wf-raised) / <alpha-value>)',
         line: 'rgb(var(--wf-line) / <alpha-value>)',
-        ink: 'rgb(var(--wf-ink) / <alpha-value>)',
-        muted: 'rgb(var(--wf-muted) / <alpha-value>)',
-        brand: '#10B981',
-        accent: '#3B82F6',
-        danger: '#F43F5E',
-        warning: '#F59E0B',
+        text: 'rgb(var(--wf-text) / <alpha-value>)',
+        secondary: 'rgb(var(--wf-secondary) / <alpha-value>)',
+        destructive: 'rgb(var(--wf-destructive) / <alpha-value>)',
+        'on-accent': 'rgb(var(--wf-on-accent) / <alpha-value>)',
+
+        // Aliases usados pelos componentes atuais.
+        canvas: 'rgb(var(--wf-background) / <alpha-value>)',
+        surface: 'rgb(var(--wf-card) / <alpha-value>)',
+        ink: 'rgb(var(--wf-text) / <alpha-value>)',
+        muted: 'rgb(var(--wf-secondary) / <alpha-value>)',
+        brand: 'rgb(var(--wf-primary) / <alpha-value>)',
+        danger: 'rgb(var(--wf-destructive) / <alpha-value>)',
+        warning: 'rgb(var(--wf-accent) / <alpha-value>)',
       },
       fontFamily: {
         sans: ['System'],

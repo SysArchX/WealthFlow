@@ -14,8 +14,8 @@ export function IncomeStep({
   const total = draft.monthlyIncome + draft.extras;
   return (
     <View>
-      <Text className="text-[28px] font-black text-ink">Quanto entra por mês?</Text>
-      <Text className="mt-2 text-sm leading-5 text-muted">
+      <Text className="text-[28px] font-black text-text">Quanto entra por mês?</Text>
+      <Text className="mt-2 text-sm leading-5 text-secondary">
         A gente usa esse número para calcular seu saldo livre e seus planos.
       </Text>
 
@@ -41,12 +41,12 @@ export function IncomeStep({
         />
       </View>
 
-      <View className="mt-2 flex-row items-center justify-between rounded-2xl bg-brand/10 px-4 py-4">
+      <View className="mt-2 flex-row items-center justify-between rounded-2xl bg-primary/10 px-4 py-4">
         <View>
-          <Text className="text-xs font-semibold text-muted">Renda mensal total</Text>
-          <Text className="mt-1 text-[22px] font-extrabold text-brand">{formatBRL(total)}</Text>
+          <Text className="text-xs font-semibold text-secondary">Renda mensal total</Text>
+          <Text className="mt-1 text-[22px] font-extrabold text-primary">{formatBRL(total)}</Text>
         </View>
-        <Text className="text-[11px] text-muted">líquida + extras</Text>
+        <Text className="text-[11px] text-secondary">líquida + extras</Text>
       </View>
     </View>
   );

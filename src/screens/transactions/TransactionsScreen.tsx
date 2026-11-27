@@ -1,3 +1,4 @@
+import { COLORS } from '../../theme/palette';
 import { useMemo, useState } from 'react';
 import { Alert, Pressable, Text, TextInput, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
@@ -55,21 +56,21 @@ export function TransactionsScreen() {
           accessibilityRole="button"
           accessibilityLabel="Novo lançamento"
           onPress={() => navigation.navigate('TransactionForm', { type: 'expense' })}
-          className="h-10 w-10 items-center justify-center rounded-full bg-brand"
+          className="h-10 w-10 items-center justify-center rounded-full bg-primary"
         >
-          <Plus size={21} color="#FFFFFF" strokeWidth={2.5} />
+          <Plus size={21} color={COLORS.onAccent} strokeWidth={2.5} />
         </Pressable>
       }
     >
       <Card className="mb-4 flex-row p-4">
         <View className="flex-1">
-          <Text className="text-[11px] text-muted">Receitas do mês</Text>
-          <Text className="mt-1 text-[15px] font-bold text-brand">{formatBRL(summary.income)}</Text>
+          <Text className="text-[11px] text-secondary">Receitas do mês</Text>
+          <Text className="mt-1 text-[15px] font-bold text-primary">{formatBRL(summary.income)}</Text>
         </View>
         <View className="w-px bg-line" />
         <View className="flex-1 items-end">
-          <Text className="text-[11px] text-muted">Despesas do mês</Text>
-          <Text className="mt-1 text-[15px] font-bold text-ink">{formatBRL(summary.expense)}</Text>
+          <Text className="text-[11px] text-secondary">Despesas do mês</Text>
+          <Text className="mt-1 text-[15px] font-bold text-text">{formatBRL(summary.expense)}</Text>
         </View>
       </Card>
 
@@ -83,14 +84,14 @@ export function TransactionsScreen() {
         onChange={setFilter}
       />
 
-      <View className="mb-3 flex-row items-center gap-2 rounded-2xl border border-line bg-surface px-4 py-3">
-        <Search size={17} color="#94A3B8" />
+      <View className="mb-3 flex-row items-center gap-2 rounded-2xl border border-line bg-card px-4 py-3">
+        <Search size={17} color={COLORS.secondary} />
         <TextInput
           value={query}
           onChangeText={setQuery}
           placeholder="Buscar por descrição ou categoria"
-          placeholderTextColor="#64748B"
-          className="flex-1 text-sm text-ink"
+          placeholderTextColor={COLORS.secondary}
+          className="flex-1 text-sm text-text"
         />
       </View>
 

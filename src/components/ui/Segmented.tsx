@@ -27,10 +27,10 @@ export function Segmented<T extends string>({
               hapticTap();
               onChange(option.value);
             }}
-            className={`flex-1 rounded-xl py-3 ${active ? 'bg-brand' : ''}`}
+            className={`flex-1 rounded-xl py-3 ${active ? 'bg-primary' : ''}`}
           >
             <Text
-              className={`text-center text-sm font-bold ${active ? 'text-white' : 'text-muted'}`}
+              className={`text-center text-sm font-bold ${active ? 'text-on-accent' : 'text-secondary'}`}
             >
               {option.label}
             </Text>

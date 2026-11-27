@@ -1,3 +1,4 @@
+import { COLORS } from '../../theme/palette';
 import { useState } from 'react';
 import { Text, TextInput, View } from 'react-native';
 import { formatBRL, parseCurrencyInput } from '../../lib/money';
@@ -31,12 +32,12 @@ export function CurrencyInput({
 
   return (
     <View className="mb-4">
-      <Text className="mb-2 text-[13px] font-semibold text-muted">{label}</Text>
+      <Text className="mb-2 text-[13px] font-semibold text-secondary">{label}</Text>
       <View className="rounded-2xl border border-line bg-raised px-4 py-3">
         <TextInput
           value={text}
           placeholder={placeholder}
-          placeholderTextColor="#64748B"
+          placeholderTextColor={COLORS.secondary}
           keyboardType="numeric"
           autoFocus={autoFocus}
           autoCorrect={false}
@@ -45,10 +46,10 @@ export function CurrencyInput({
             setText(raw.length === 0 ? '' : formatBRL(parseCurrencyInput(raw)));
             onChange(parseCurrencyInput(raw));
           }}
-          className="min-h-[28px] text-[19px] font-bold text-ink"
+          className="min-h-[28px] text-[19px] font-bold text-text"
         />
       </View>
-      {helper ? <Text className="mt-2 text-xs text-muted">{helper}</Text> : null}
+      {helper ? <Text className="mt-2 text-xs text-secondary">{helper}</Text> : null}
     </View>
   );
 }

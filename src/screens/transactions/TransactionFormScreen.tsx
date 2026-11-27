@@ -1,3 +1,4 @@
+import { COLORS } from '../../theme/palette';
 import { useState } from 'react';
 import { Alert, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
@@ -118,7 +119,7 @@ export function TransactionFormScreen() {
           maxLength={60}
         />
 
-        <Text className="mb-2 mt-1 text-[13px] font-semibold text-muted">Categoria</Text>
+        <Text className="mb-2 mt-1 text-[13px] font-semibold text-secondary">Categoria</Text>
         <View className="mb-5 flex-row flex-wrap gap-2">
           {categories.map((item) => (
             <Pressable
@@ -126,10 +127,10 @@ export function TransactionFormScreen() {
               accessibilityRole="button"
               onPress={() => setCategory(item.id)}
               className={`rounded-full px-3.5 py-2 ${
-                selectedCategory === item.id ? 'bg-brand' : 'bg-raised'
+                selectedCategory === item.id ? 'bg-primary' : 'bg-raised'
               }`}
             >
-              <Text className={`text-xs font-bold ${selectedCategory === item.id ? 'text-white' : 'text-muted'}`}>
+              <Text className={`text-xs font-bold ${selectedCategory === item.id ? 'text-on-accent' : 'text-secondary'}`}>
                 {item.label}
               </Text>
             </Pressable>
@@ -137,7 +138,7 @@ export function TransactionFormScreen() {
         </View>
 
         <View className="mb-4">
-          <Text className="mb-2 text-[13px] font-semibold text-muted">Data (AAAA-MM-DD)</Text>
+          <Text className="mb-2 text-[13px] font-semibold text-secondary">Data (AAAA-MM-DD)</Text>
           <View className="flex-row gap-2">
             <View className="flex-1 rounded-2xl border border-line bg-raised px-4 py-3">
               <TextInput
@@ -145,8 +146,8 @@ export function TransactionFormScreen() {
                 onChangeText={setDate}
                 keyboardType="numeric"
                 maxLength={10}
-                placeholderTextColor="#64748B"
-                className="text-[16px] font-semibold text-ink"
+                placeholderTextColor={COLORS.secondary}
+                className="text-[16px] font-semibold text-text"
               />
             </View>
             <Pressable
@@ -163,10 +164,10 @@ export function TransactionFormScreen() {
           <Pressable
             accessibilityRole="button"
             onPress={remove}
-            className="flex-row items-center justify-center gap-2 rounded-2xl bg-danger/10 py-3.5"
+            className="flex-row items-center justify-center gap-2 rounded-2xl bg-destructive/10 py-3.5"
           >
-            <Trash2 size={17} color="#F43F5E" />
-            <Text className="text-sm font-bold text-danger">Excluir lançamento</Text>
+            <Trash2 size={17} color={COLORS.destructive} />
+            <Text className="text-sm font-bold text-destructive">Excluir lançamento</Text>
           </Pressable>
         ) : null}
       </ScrollView>

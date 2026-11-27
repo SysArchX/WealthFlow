@@ -1,50 +1,106 @@
 # WealthFlow
 
-App mobile nativo de gestão financeira pessoal, com onboarding guiado, dashboard de metas com juros compostos, lançamentos, contas recorrentes e builds nativos diretos no GitHub Actions — **sem EAS, sem conta Expo e sem token**.
+WealthFlow é um aplicativo mobile de gestão financeira pessoal com onboarding guiado, painel de metas com juros compostos, lançamentos, contas recorrentes, consultas de mercado e builds nativos diretos no GitHub Actions.
 
-## Stack
+O projeto não usa EAS Build, conta Expo ou token de serviço externo. O APK Android e o IPA iOS são gerados nos runners do GitHub e publicados como artefatos e Release.
 
-- React Native 0.86 + Expo SDK 57 (Managed Workflow com `expo prebuild` para builds nativos) + TypeScript 6
-- React Navigation 7 (Native Stack + Bottom Tabs customizado com FAB central)
-- NativeWind 4 + Tailwind 3, tema claro/escuro com tokens persistidos
-- `expo-sqlite` para persistência local, `expo-haptics` para feedback tátil
-- `react-native-gifted-charts` para gráficos nativos, `lucide-react-native` para ícones
-- GitHub Actions: `ubuntu-latest` para `.apk`, `macos-latest` para `.ipa` unsigned
+## Visão geral
+
+O fluxo do aplicativo possui quatro áreas principais:
+
+- **Onboarding**: coleta de renda, meta, aporte mensal e assinaturas.
+- **Compromisso de poupança**: etapa obrigatória de leitura e confirmação antes do acesso ao painel.
+- **Painel**: saldo livre, salário mensal, projeção da meta, gráficos e próximos vencimentos.
+- **Mercado**: consultas online de juros, índices, criptomoedas, Ibovespa e ações.
+
+Todas as informações financeiras ficam no SQLite local do dispositivo. A tela de mercado consulta fontes públicas por HTTPS e não registra ordens nem movimentações.
+
+## Funcionalidades
+
+### Onboarding e compromisso
+
+O onboarding coleta nome, salário líquido, rendas extras, meta, valor alvo, prazo, aporte mensal e assinaturas. Antes da ativação, o usuário lê o compromisso de poupança e confirma a reserva mensal planejada. A confirmação fica persistida no perfil.
+
+Contas já existentes recebem a mesma etapa de leitura no primeiro acesso após a atualização. O registro é gravado na coluna `savings_commitment_accepted` do perfil.
+
+### Painel
+
+O painel apresenta saldo livre no mês, salário mensal, receitas, despesas, contas em aberto, cartão da meta, simulador de cortes, gastos por categoria, curva de patrimônio e próximos vencimentos.
+
+As projeções usam juros compostos com taxa anual efetiva configurável, convertida para a taxa mensal equivalente. O aporte necessário é arredondado para cima na casa dos centavos para que o valor futuro atinja o alvo no prazo informado.
+
+### Mercado
+
+A aba Mercado exibe três grupos de dados:
+
+| Grupo | Fontes | Dados |
+| --- | --- | --- |
+| Juros e índices | Banco Central do Brasil (SGS 432, 12 e 433) | Selic meta, CDI diário e IPCA mensal |
+| Criptomoedas | CoinGecko | Preço em BRL e variação de 24 horas de BTC, ETH e SOL |
+| Bolsa e ações | Yahoo Finance | Ibovespa, PETR4, VALE3 e ITUB4 com variação diária |
+
+Cada grupo trata os estados de carregamento, erro, vazio e conteúdo. A falha de uma fonte não impede a exibição das demais. O botão de atualização recarrega todos os grupos. Nenhum valor de mercado é fixo no código.
+
+### Persistência
+
+O banco SQLite possui quatro tabelas: `profile`, `goals`, `transactions` e `recurring_items`. A baixa de uma conta recorrente usa transação atômica: o lançamento é gravado e o vencimento é avançado no mesmo bloco, evitando duplicidade.
+
+### Identidade visual
+
+A paleta é única e aplicada por variáveis de tema em `global.css`, `tailwind.config.js` e `src/theme/palette.ts`.
+
+| Função | Variável | Cor |
+| --- | --- | --- |
+| Fundo principal | `background` | `#000000` |
+| Ação principal, entradas e saldo | `primary` | `#00FA9A` |
+| Gráficos, links e detalhes | `accent` | `#7FFFD4` |
+| Cartões e superfícies | `card` | `#0D0D0D` |
+| Superfície elevada | `raised` | `#141414` |
+| Bordas | `line` | `#1F1F1F` |
+| Texto principal | `text` | `#F5F5F5` |
+| Texto secundário | `secondary` | `#8A8A8A` |
+| Erros, alertas e despesas | `destructive` | `#FF5C7A` |
+| Texto sobre verde ou aquamarine | `onAccent` | `#000000` |
+
+O cartão de saldo usa degradê de `#00FA9A` para `#7FFFD4`. Textos e ícones sobre esse degradê são pretos. Cada tela mantém no máximo uma ação principal com preenchimento verde.
 
 ## Requisitos
 
-### Para desenvolver
+### Desenvolvimento
 
 - Node.js 24 e npm 11
-- Expo CLI (via `npx`)
+- Expo CLI (disponível por `npx`)
 
-### Para reproduzir os builds localmente
+### Builds locais
 
-- Android: JDK 17, Android SDK e Gradle (o `expo prebuild` gera o wrapper)
+- Android: JDK 17, Android SDK e Gradle
 - iOS: macOS com Xcode, Command Line Tools e CocoaPods
 
-Não é necessário `eas-cli`, login na Expo ou `EXPO_TOKEN`.
+Não são necessários `eas-cli`, login na Expo ou `EXPO_TOKEN`.
 
-## Começando
+## Instalação
 
 ```bash
 npm install
-npm run assets        # gera ícones e splash PNG nativos em assets/
-npm start             # inicia o Metro (use --android ou --ios)
+npm run assets
+npm start
 ```
+
+O comando `npm run assets` gera ícones, adaptive icon, splash e favicon em `assets/`.
 
 ## Comandos
 
-| Comando | O que faz |
+| Comando | Finalidade |
 | --- | --- |
 | `npm start` | Inicia o bundler Metro |
-| `npm run android` / `npm run ios` | Abre o app no emulador/simulador |
-| `npm run assets` | Regera ícones, adaptive icon, splash e favicon |
+| `npm run android` | Abre o aplicativo no Android |
+| `npm run ios` | Abre o aplicativo no iOS |
+| `npm run assets` | Regera os assets PNG nativos |
 | `npm run typecheck` | Valida TypeScript em modo estrito |
 | `npm run lint` | Valida o código com ESLint |
 | `npm test` | Executa os testes unitários do motor financeiro |
 
-Antes de publicar, rode a bateria local:
+Bateria completa antes de publicar:
 
 ```bash
 npm run typecheck && npm run lint && npm test && npx expo install --check
@@ -52,79 +108,70 @@ npm run typecheck && npm run lint && npm test && npx expo install --check
 
 ## Estrutura
 
-```
-App.tsx                      Providers nativos (gestos, safe area, finanças, tema)
-app.json                     Configuração Expo (sem projectId, sem EAS)
-.github/workflows/build.yml  Builds diretos Android + iOS
-scripts/generate-assets.mjs  Geração de assets PNG
+```text
+App.tsx                       Providers nativos
+app.json                      Configuração Expo
+global.css                    Variáveis de tema
+tailwind.config.js            Tokens do NativeWind
+.github/workflows/build.yml   Builds Android, iOS e Release
+scripts/generate-assets.mjs   Geração de assets PNG
 src/
-  components/                UI, gráficos e TabBar customizada
-  constants/                 Categorias e catálogo de assinaturas
-  lib/                       Motor financeiro (money, compound, dates, recurring)
-  navigation/                Root stack, tabs e tipos de navegação
-  screens/                   Onboarding, Dashboard, Lançamentos, Contas, Perfil
-  storage/                   Repositório SQLite (schema + CRUD + baixa atômica)
-  store/                     FinanceProvider e ponte de tema
-  theme/                     Paleta e hooks de tema
-  types/                     Tipos de domínio
+  components/                 UI, gráficos, metas e barra de abas
+  constants/                  Categorias e assinaturas
+  hooks/                      Estados de consulta de mercado
+  lib/                        Motor financeiro, datas, moeda e mercado
+  navigation/                 Stack raiz, abas e tipos
+  screens/                    Onboarding, painel, mercado, contas e perfil
+  storage/                    Schema e repositório SQLite
+  store/                      Provedor de finanças e ponte de tema
+  theme/                      Paleta e hooks de tema
+  types/                      Tipos de domínio
 ```
 
-As pastas `android/` e `ios/` são geradas pelo `expo prebuild` durante o build e não precisam ser commitadas.
+As pastas `android/`, `ios/` e `build/` são geradas por `expo prebuild` e não são versionadas.
 
-### Persistência e regras financeiras
+## Pipeline de build
 
-O banco SQLite possui quatro tabelas: `profile`, `goals`, `transactions` e `recurring_items`. A baixa de uma conta recorrente usa transação atômica: grava o lançamento e avança o vencimento no mesmo bloco, evitando duplicidade.
+O workflow `.github/workflows/build.yml` é executado a cada push na branch `main` e por execução manual. Ele possui três jobs.
 
-O motor de metas usa juros compostos com taxa anual efetiva de 10% convertida para taxa mensal equivalente. O aporte necessário é arredondado **para cima** na casa dos centavos, garantindo que o valor futuro realmente atinja o alvo no prazo informado. Todos os valores são exibidos no formato brasileiro `R$ 0.000,00`.
+### Android
 
-## Pipeline de build direto
+Executa em `ubuntu-latest`:
 
-O workflow `.github/workflows/build.yml` é disparado em **todo push na branch `main`** e também por `workflow_dispatch` (execução manual). Ele roda dois jobs em paralelo, sem nenhuma etapa de nuvem:
+1. Checkout, Node 24 e JDK 17 Temurin. O Android SDK já está instalado no runner.
+2. `npm ci` e validações de TypeScript, ESLint e testes.
+3. `npx expo prebuild --platform android --clean`.
+4. `./gradlew assembleRelease --no-daemon`.
+5. Cópia do APK para `WealthFlow.apk` e geração de `WealthFlow.apk.sha256`.
+6. Upload do artefato `WealthFlow-android-apk`.
 
-### Job Android — `ubuntu-latest`
+### iOS
 
-1. Checkout, Node 24 e JDK 17 (Temurin); o Android SDK já vem instalado no runner `ubuntu-latest`
-2. `npm ci`
-3. Validação: `npm run typecheck`, `npm run lint`, `npm test`
-4. `npx expo prebuild --platform android --clean`
-5. `./gradlew assembleRelease --no-daemon`
-6. Copia o APK encontrado em `android/app/build/outputs/apk/release/` para `WealthFlow.apk`
-7. Gera `WealthFlow.apk.sha256` e publica o artefato `WealthFlow-android-apk`
+Executa em `macos-latest`:
 
-### Job iOS — `macos-latest`
+1. Checkout e Node 24.
+2. `npm ci` e validações de TypeScript, ESLint e testes.
+3. `npx expo prebuild --platform ios --clean`.
+4. `pod install --repo-update` em `ios/`.
+5. `xcodebuild` com `-sdk iphoneos` e assinatura desabilitada.
+6. Empacotamento do `.app` em `Payload/` e compactação como `WealthFlow.ipa`.
+7. Geração de `WealthFlow.ipa.sha256` e upload do artefato `WealthFlow-ios-unsigned-ipa`.
 
-1. Checkout e Node 24
-2. `npm ci`
-3. Validação: `npm run typecheck`, `npm run lint`, `npm test`
-4. `npx expo prebuild --platform ios --clean`
-5. `pod install --repo-update` dentro de `ios/`
-6. `xcodebuild` com `-sdk iphoneos` e assinatura desabilitada:
+O IPA gerado não possui assinatura de distribuição da Apple. Para instalar em um dispositivo, re-assine com um Apple ID usando Sideloadly, AltStore, Xcode ou ferramenta equivalente. O APK release não exige assinatura adicional.
 
-   ```bash
-   CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO
-   ```
+### Release
 
-7. Copia o `WealthFlow.app` gerado para `Payload/`, compacta como `WealthFlow.ipa`
-8. Gera `WealthFlow.ipa.sha256` e publica o artefato `WealthFlow-ios-unsigned-ipa`
+O job `release` depende dos dois builds e é executado após ambos concluírem. Ele baixa os artefatos, gera `SHA256SUMS.txt` e publica a Release `v1.0.0`, versão obtida de `package.json`.
 
-### Artefatos
+Em pushes seguintes, a mesma Release é atualizada com `--clobber`, substituindo os binários anteriores. A Release fica disponível em:
 
-Os dois artefatos ficam disponíveis na aba **Actions → execução do workflow → Artifacts**, com retenção de 90 dias. Cada pacote inclui o binário e seu `.sha256` para conferência de integridade:
-
-```
-WealthFlow.apk
-WealthFlow.apk.sha256
-WealthFlow.ipa
-WealthFlow.ipa.sha256
+```text
+https://github.com/SysArchX/WealthFlow/releases
 ```
 
-O workflow não cria Releases automaticamente. Para publicar, baixe os artefatos e anexe-os a uma Release manualmente com `gh release create v1.0.0 WealthFlow.apk WealthFlow.ipa` (ou pelo GitHub Web).
+Os artefatos também permanecem disponíveis em Actions, com retenção de 90 dias. Todos os uploads usam `if-no-files-found: error`.
 
-### Sobre o `.ipa` unsigned
-
-O IPA gerado **não possui assinatura de distribuição da Apple**. Não é possível instalá-lo diretamente pela App Store nem por TestFlight. Para usar em dispositivo, re-assine com seu próprio Apple ID usando Sideloadly, AltStore, Xcode (janela Devices) ou ferramenta similar. O `.apk` release não precisa de assinatura adicional.
-
-## Reproduzindo localmente
+## Build local
 
 Android:
 
@@ -134,8 +181,9 @@ npx expo prebuild --platform android --clean
 cd android
 chmod +x gradlew
 ./gradlew assembleRelease --no-daemon
-# APK em: android/app/build/outputs/apk/release/
 ```
+
+O APK fica em `android/app/build/outputs/apk/release/`.
 
 iOS (somente macOS):
 
@@ -146,15 +194,16 @@ cd ios && pod install --repo-update && cd ..
 xcodebuild -workspace ios/WealthFlow.xcworkspace -scheme WealthFlow \
   -configuration Release -sdk iphoneos -derivedDataPath build/ios \
   CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO build
-# APP em: build/ios/Build/Products/Release-iphoneos/WealthFlow.app
-mkdir -p Payload && cp -R build/ios/Build/Products/Release-iphoneos/WealthFlow.app Payload/
+mkdir -p Payload
+cp -R build/ios/Build/Products/Release-iphoneos/WealthFlow.app Payload/
 zip -qry WealthFlow.ipa Payload
 ```
 
 ## Solução de problemas
 
-- **`./gradlew: Permission denied`** — execute `chmod +x android/gradlew` (o workflow já faz isso).
-- **`pod install` com specs desatualizados** — o workflow usa `--repo-update`; localmente, faça o mesmo.
-- **`xcodebuild` falha em `CODE_SIGNING`** — confirme que as três variáveis de assinatura estão vazias/NO; o projeto gerado não usa assinatura automática.
-- **Artefato não encontrado no GitHub** — verifique se o job terminou com sucesso; o upload usa `if-no-files-found: error` e falha alto se o binário não existir.
-- **Assets ausentes** — execute `npm run assets` antes do primeiro build.
+- **`./gradlew: Permission denied`**: execute `chmod +x android/gradlew`. O workflow já faz isso.
+- **`pod install` com specs desatualizados**: use `pod install --repo-update`.
+- **Falha de `xcodebuild` em assinatura**: confirme as três variáveis de assinatura vazias ou com valor `NO`.
+- **Artefato ausente no GitHub**: verifique se os jobs terminaram com sucesso. O upload falha quando o binário não existe.
+- **Aba Mercado sem dados**: verifique a conexão com a internet e use o botão de atualização. Provedores públicos podem aplicar limite de requisições.
+- **Assets ausentes**: execute `npm run assets` antes do primeiro build.
