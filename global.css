@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design tokens: o modo escuro troca apenas as variáveis, não os componentes. */
+:root {
+  --wf-canvas: 245 247 251;
+  --wf-surface: 255 255 255;
+  --wf-raised: 241 245 249;
+  --wf-line: 226 232 240;
+  --wf-ink: 15 23 42;
+  --wf-muted: 100 116 139;
+}
+
+.dark {
+  --wf-canvas: 10 14 23;
+  --wf-surface: 19 27 46;
+  --wf-raised: 27 38 64;
+  --wf-line: 30 41 59;
+  --wf-ink: 248 250 252;
+  --wf-muted: 148 163 184;
+}

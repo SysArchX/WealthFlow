@@ -1,0 +1,19 @@
+node_modules/
+.expo/
+dist/
+coverage/
+npm-debug.log*
+yarn-error.log*
+.DS_Store
+*.tgz
+.env
+.env.local
+
+# Projetos nativos gerados pelo expo prebuild e artefatos de build
+android/
+ios/
+build/
+Payload/
+*.apk
+*.ipa
+*.sha256

@@ -1,0 +1,162 @@
+name: Build direto (APK + IPA unsigned)
+
+# Build 100% nativo nos runners do GitHub: sem EAS, sem conta Expo e sem token.
+# O .ipa sai SEM ASSINATURA: para instalar no iPhone, re-assine com Apple ID
+# usando Sideloadly, AltStore, Xcode (janela Devices) ou ferramenta equivalente.
+# Segue o mesmo padrão de entrega do SysArchX/FastSearchX: validação com set -eux,
+# SHA-256 e upload de artefatos com if-no-files-found: error.
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: build-direto-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    name: Android (APK release)
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Configurar JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Configurar Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Mostrar ambiente
+        run: |
+          node --version
+          java -version
+          npx expo --version
+
+      - name: Validar código
+        run: |
+          npm run typecheck
+          npm run lint
+          npm test
+
+      - name: Gerar projeto nativo Android
+        run: npx expo prebuild --platform android --clean
+
+      - name: Compilar APK release
+        working-directory: android
+        run: |
+          set -eux
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon
+
+      - name: Renomear e validar APK
+        run: |
+          set -eux
+          APK=$(find android/app/build/outputs/apk/release -type f -name '*.apk' | head -n 1)
+          test -n "$APK"
+          cp "$APK" WealthFlow.apk
+          shasum -a 256 WealthFlow.apk | tee WealthFlow.apk.sha256
+          ls -lh WealthFlow.apk
+
+      - name: Publicar artefato
+        uses: actions/upload-artifact@v4
+        with:
+          name: WealthFlow-android-apk
+          path: |
+            WealthFlow.apk
+            WealthFlow.apk.sha256
+          if-no-files-found: error
+          retention-days: 90
+
+  ios:
+    name: iOS (IPA unsigned)
+    runs-on: macos-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Mostrar ambiente
+        run: |
+          sw_vers
+          xcodebuild -version
+          pod --version
+          node --version
+
+      - name: Validar código
+        run: |
+          npm run typecheck
+          npm run lint
+          npm test
+
+      - name: Gerar projeto nativo iOS
+        run: npx expo prebuild --platform ios --clean
+
+      - name: Instalar CocoaPods
+        working-directory: ios
+        run: pod install --repo-update
+
+      - name: Compilar .app sem assinatura
+        run: |
+          set -eux
+          xcodebuild \
+            -workspace ios/WealthFlow.xcworkspace \
+            -scheme WealthFlow \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build/ios \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Empacotar IPA
+        run: |
+          set -eux
+          APP=$(find build/ios/Build/Products/Release-iphoneos -maxdepth 1 -type d -name 'WealthFlow.app' | head -n 1)
+          test -d "$APP"
+          rm -rf Payload WealthFlow.ipa
+          mkdir -p Payload
+          cp -R "$APP" Payload/
+          zip -qry WealthFlow.ipa Payload
+          shasum -a 256 WealthFlow.ipa | tee WealthFlow.ipa.sha256
+          ls -lh WealthFlow.ipa
+
+      - name: Publicar artefato
+        uses: actions/upload-artifact@v4
+        with:
+          name: WealthFlow-ios-unsigned-ipa
+          path: |
+            WealthFlow.ipa
+            WealthFlow.ipa.sha256
+          if-no-files-found: error
+          retention-days: 90
