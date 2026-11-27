@@ -83,7 +83,7 @@ O workflow `.github/workflows/build.yml` é disparado em **todo push na branch `
 
 ### Job Android — `ubuntu-latest`
 
-1. Checkout, Node 24, JDK 17 (Temurin) e Android SDK
+1. Checkout, Node 24 e JDK 17 (Temurin); o Android SDK já vem instalado no runner `ubuntu-latest`
 2. `npm ci`
 3. Validação: `npm run typecheck`, `npm run lint`, `npm test`
 4. `npx expo prebuild --platform android --clean`
