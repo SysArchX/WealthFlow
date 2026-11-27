@@ -13,7 +13,7 @@ O fluxo do aplicativo possui quatro áreas principais:
 - **Painel**: saldo livre, salário mensal, projeção da meta, gráficos e próximos vencimentos.
 - **Mercado**: consultas online de juros, índices, criptomoedas, Ibovespa e ações.
 
-Todas as informações financeiras ficam no SQLite local do dispositivo. A tela de mercado consulta fontes públicas por HTTPS e não registra ordens nem movimentações.
+Os dados ficam no SQLite local e são sincronizados com a conta quando `EXPO_PUBLIC_API_URL` está configurada. A tela de mercado consulta fontes públicas por HTTPS e não registra ordens nem movimentações.
 
 ## Funcionalidades
 
@@ -44,6 +44,10 @@ Cada grupo trata os estados de carregamento, erro, vazio e conteúdo. A falha de
 ### Persistência
 
 O banco SQLite possui quatro tabelas: `profile`, `goals`, `transactions` e `recurring_items`. A baixa de uma conta recorrente usa transação atômica: o lançamento é gravado e o vencimento é avançado no mesmo bloco, evitando duplicidade.
+
+### Conta
+
+Com `EXPO_PUBLIC_API_URL` definida, o aplicativo exige e-mail e senha. O token fica no SecureStore e o snapshot financeiro é enviado automaticamente. Ao reinstalar o app, entrar com a mesma conta restaura metas, lançamentos e contas recorrentes.
 
 ### Identidade visual
 
@@ -86,6 +90,22 @@ npm start
 
 O comando `npm run assets` gera ícones, adaptive icon, splash e favicon em `assets/`.
 
+## Conta e VPS
+
+Cadastre no GitHub em **Settings → Secrets and variables → Actions**:
+
+| Nome | Tipo | Valor |
+| --- | --- | --- |
+| `EXPO_PUBLIC_API_URL` | Variable | `https://api.seudominio.com` |
+| `VPS_HOST` | Variable | host ou IP da VPS |
+| `VPS_USER` | Variable | usuário SSH |
+| `VPS_PORT` | Variable | porta SSH, normalmente `22` |
+| `API_DOMAIN` | Variable | domínio da API |
+| `LE_EMAIL` | Variable | e-mail para o certificado TLS |
+| `VPS_SSH_PASSWORD` | Secret | senha SSH da VPS |
+
+A API usa Node 24 e SQLite nativo. O script `scripts/setup-vps.sh` instala o serviço, o nginx e o certificado TLS. O workflow `.github/workflows/deploy-api.yml` publica a API em pushes que alteram `server/` ou por execução manual.
+
 ## Comandos
 
 | Comando | Finalidade |
@@ -111,8 +131,11 @@ App.tsx                       Providers nativos
 app.json                      Configuração Expo
 global.css                    Variáveis de tema
 tailwind.config.js            Tokens do NativeWind
-.github/workflows/build.yml   Builds Android, iOS e Release
-scripts/generate-assets.mjs   Geração de assets PNG
+.github/workflows/build.yml       Builds Android, iOS e Release
+.github/workflows/deploy-api.yml  Deploy da API na VPS
+scripts/generate-assets.mjs       Geração de assets PNG
+scripts/setup-vps.sh              Instalação da API na VPS
+server/                           API de conta e sincronização
 src/
   components/                 UI, gráficos, metas e barra de abas
   constants/                  Categorias e assinaturas
@@ -136,7 +159,7 @@ O workflow `.github/workflows/build.yml` é executado a cada push na branch `mai
 
 Executa em `ubuntu-latest`:
 
-1. Checkout, Node 24 e JDK 17 Temurin. O Android SDK já está instalado no runner.
+1. Checkout, Node 24, JDK 17 Temurin e `EXPO_PUBLIC_API_URL` do repositório. O Android SDK já está instalado no runner.
 2. `npm ci` e validações de TypeScript, ESLint e testes.
 3. `npx expo prebuild --platform android --clean`.
 4. `./gradlew assembleRelease --no-daemon`.
@@ -147,7 +170,7 @@ Executa em `ubuntu-latest`:
 
 Executa em `macos-latest`:
 
-1. Checkout e Node 24.
+1. Checkout, Node 24 e `EXPO_PUBLIC_API_URL` do repositório.
 2. `npm ci` e validações de TypeScript, ESLint e testes.
 3. `npx expo prebuild --platform ios --clean`.
 4. `pod install --repo-update` em `ios/`.
@@ -168,6 +191,10 @@ https://github.com/SysArchX/WealthFlow/releases
 ```
 
 Os artefatos também permanecem disponíveis em Actions, com retenção de 90 dias. Todos os uploads usam `if-no-files-found: error`.
+
+### Deploy da API
+
+O workflow `.github/workflows/deploy-api.yml` envia `server/` para a VPS e executa `scripts/setup-vps.sh`. Ele roda em pushes que alteram a API e por execução manual, desde que `VPS_HOST` e `VPS_SSH_PASSWORD` estejam cadastrados.
 
 ## Build local
 
@@ -204,4 +231,5 @@ zip -qry WealthFlow.ipa Payload
 - **Falha de `xcodebuild` em assinatura**: confirme as três variáveis de assinatura vazias ou com valor `NO`.
 - **Artefato ausente no GitHub**: verifique se os jobs terminaram com sucesso. O upload falha quando o binário não existe.
 - **Aba Mercado sem dados**: verifique a conexão com a internet e use o botão de atualização. Provedores públicos podem aplicar limite de requisições.
+- **Login não aparece**: configure `EXPO_PUBLIC_API_URL` e gere um novo build.
 - **Assets ausentes**: execute `npm run assets` antes do primeiro build.

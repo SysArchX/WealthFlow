@@ -3,6 +3,7 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { TransactionType } from '../types/finance';
 
 export type RootStackParamList = {
+  Auth: undefined;
   Onboarding: undefined;
   MainTabs: NavigatorScreenParams<TabsParamList> | undefined;
   TransactionForm: { type?: TransactionType; id?: string } | undefined;

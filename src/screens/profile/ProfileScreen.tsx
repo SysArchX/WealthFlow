@@ -5,8 +5,10 @@ import { useNavigation } from '@react-navigation/native';
 import {
   CalendarRange,
   ChevronRight,
+  Cloud,
   Coins,
   Database,
+  LogOut,
   MoonStar,
   Pencil,
   RotateCcw,
@@ -21,11 +23,13 @@ import { Segmented } from '../../components/ui/Segmented';
 import { formatBRL, formatPercent } from '../../lib/money';
 import { hapticSuccess } from '../../lib/haptics';
 import { useFinance } from '../../store/FinanceProvider';
+import { useAuth } from '../../store/AuthProvider';
 import type { RootNavigation } from '../../navigation/types';
 import type { ThemePreference } from '../../types/finance';
 
 export function ProfileScreen() {
   const { profile, goal, recurring, transactions, updateProfile, setThemePreference, resetAll } = useFinance();
+  const { user, apiConfigured, signOut } = useAuth();
   const navigation = useNavigation<RootNavigation>();
   const [contribution, setContribution] = useState(profile.monthlyContribution);
   const [editingContribution, setEditingContribution] = useState(false);
@@ -34,6 +38,17 @@ export function ProfileScreen() {
     await updateProfile({ monthlyContribution: contribution });
     setEditingContribution(false);
     hapticSuccess();
+  };
+
+  const confirmSignOut = () => {
+    Alert.alert('Sair da conta?', 'Use o mesmo e-mail e senha para restaurar seus dados em outro dispositivo.', [
+      { text: 'Cancelar', style: 'cancel' },
+      {
+        text: 'Sair',
+        style: 'destructive',
+        onPress: () => void signOut(),
+      },
+    ]);
   };
 
   const confirmReset = () => {
@@ -143,13 +158,37 @@ export function ProfileScreen() {
         />
       </Card>
 
+      {apiConfigured ? (
+        <>
+          <SectionTitle title="Conta" />
+          <Card className="mb-4 p-4">
+            <InfoRow icon={Cloud} label={user?.email ?? 'Conta'} value="Sincronizada" />
+            <View className="my-3 h-px bg-line" />
+            <Pressable
+              accessibilityRole="button"
+              onPress={confirmSignOut}
+              className="flex-row items-center gap-3"
+            >
+              <View className="h-9 w-9 items-center justify-center rounded-xl bg-destructive/15">
+                <LogOut size={16} color={COLORS.destructive} />
+              </View>
+              <Text className="flex-1 text-sm font-semibold text-destructive">Sair da conta</Text>
+            </Pressable>
+          </Card>
+        </>
+      ) : null}
+
       <SectionTitle title="Seus dados" />
       <Card className="mb-4 p-4">
         <InfoRow icon={Database} label="Lançamentos" value={String(transactions.length)} />
         <View className="my-3 h-px bg-line" />
         <InfoRow icon={CalendarRange} label="Contas ativas" value={String(recurring.length)} />
         <View className="my-3 h-px bg-line" />
-        <InfoRow icon={ShieldCheck} label="Armazenamento" value="SQLite local, sem nuvem" />
+        <InfoRow
+          icon={ShieldCheck}
+          label="Armazenamento"
+          value={apiConfigured ? 'SQLite local e conta' : 'SQLite local'}
+        />
       </Card>
 
       <Pressable

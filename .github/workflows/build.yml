@@ -23,6 +23,8 @@ jobs:
     name: Android (APK release)
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    env:
+      EXPO_PUBLIC_API_URL: ${{ vars.EXPO_PUBLIC_API_URL }}
 
     steps:
       - name: Checkout
@@ -92,6 +94,8 @@ jobs:
     name: iOS (IPA unsigned)
     runs-on: macos-latest
     timeout-minutes: 90
+    env:
+      EXPO_PUBLIC_API_URL: ${{ vars.EXPO_PUBLIC_API_URL }}
 
     steps:
       - name: Checkout

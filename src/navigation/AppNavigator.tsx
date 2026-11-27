@@ -3,8 +3,10 @@ import { NavigationContainer, DefaultTheme, DarkTheme } from '@react-navigation/
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import * as SplashScreen from 'expo-splash-screen';
 import { useFinance } from '../store/FinanceProvider';
+import { useAuth } from '../store/AuthProvider';
 import { usePalette } from '../theme/usePalette';
 import { MainTabs } from './MainTabs';
+import { AuthScreen } from '../screens/auth/AuthScreen';
 import { OnboardingNavigator } from '../screens/onboarding/OnboardingNavigator';
 import { CommitmentGate } from '../screens/onboarding/CommitmentGate';
 import { TransactionFormScreen } from '../screens/transactions/TransactionFormScreen';
@@ -18,11 +20,12 @@ const Stack = createNativeStackNavigator<RootStackParamList>();
 
 export function AppNavigator() {
   const { ready, profile } = useFinance();
+  const { ready: authReady, apiConfigured, authenticated } = useAuth();
   const { isDark, colors } = usePalette();
 
   useEffect(() => {
-    if (ready) SplashScreen.hideAsync().catch(() => undefined);
-  }, [ready]);
+    if (ready && authReady) SplashScreen.hideAsync().catch(() => undefined);
+  }, [ready, authReady]);
 
   const navigationTheme = {
     ...(isDark ? DarkTheme : DefaultTheme),
@@ -37,7 +40,17 @@ export function AppNavigator() {
     },
   };
 
-  if (!ready) return null;
+  if (!ready || !authReady) return null;
+
+  if (apiConfigured && !authenticated) {
+    return (
+      <NavigationContainer theme={navigationTheme}>
+        <Stack.Navigator screenOptions={{ headerShown: false }}>
+          <Stack.Screen name="Auth" component={AuthScreen} />
+        </Stack.Navigator>
+      </NavigationContainer>
+    );
+  }
 
   // Usuários já cadastrados também passam pela leitura antes de entrar no painel.
   if (profile.onboarded && !profile.savingsCommitmentAccepted) {

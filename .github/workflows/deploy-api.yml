@@ -1,0 +1,74 @@
+name: Deploy da API
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - server/**
+      - scripts/setup-vps.sh
+      - .github/workflows/deploy-api.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Publicar API na VPS
+    if: ${{ vars.VPS_HOST != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Configurar Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Validar arquivos da API
+        run: |
+          node --check server/db.mjs
+          node --check server/auth.mjs
+          node --check server/index.mjs
+          bash -n scripts/setup-vps.sh
+
+      - name: Verificar credencial SSH
+        env:
+          VPS_SSH_PASSWORD: ${{ secrets.VPS_SSH_PASSWORD }}
+        run: |
+          if [ -z "$VPS_SSH_PASSWORD" ]; then
+            echo "Cadastre VPS_SSH_PASSWORD em Settings > Secrets and variables > Actions > Secrets."
+            exit 1
+          fi
+
+      - name: Enviar arquivos
+        uses: appleboy/scp-action@v1.0.0
+        with:
+          host: ${{ vars.VPS_HOST }}
+          username: ${{ vars.VPS_USER }}
+          password: ${{ secrets.VPS_SSH_PASSWORD }}
+          port: ${{ vars.VPS_PORT || 22 }}
+          source: server/*.mjs,scripts/setup-vps.sh
+          target: /opt/wealthflow-api
+          overwrite: true
+
+      - name: Instalar e reiniciar serviço
+        uses: appleboy/ssh-action@v1.2.5
+        with:
+          host: ${{ vars.VPS_HOST }}
+          username: ${{ vars.VPS_USER }}
+          password: ${{ secrets.VPS_SSH_PASSWORD }}
+          port: ${{ vars.VPS_PORT || 22 }}
+          envs: DOMAIN,LE_EMAIL
+          script: |
+            set -e
+            sudo env DOMAIN="$DOMAIN" LE_EMAIL="$LE_EMAIL" bash /opt/wealthflow-api/scripts/setup-vps.sh /opt/wealthflow-api
+            sudo systemctl restart wealthflow-api
+            curl -fsS http://127.0.0.1:3000/api/health
+        env:
+          DOMAIN: ${{ vars.API_DOMAIN }}
+          LE_EMAIL: ${{ vars.LE_EMAIL }}

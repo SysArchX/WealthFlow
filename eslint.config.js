@@ -9,6 +9,7 @@ module.exports = [
       'coverage/**',
       'assets/**',
       'scripts/**',
+      'server/**',
     ],
   },
 ];

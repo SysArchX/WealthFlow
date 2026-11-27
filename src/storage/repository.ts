@@ -240,6 +240,71 @@ export async function payRecurring(item: RecurringItem, paymentDate = todayISO()
   });
 }
 
+/** Substitui todo o conteúdo local pelo snapshot recebido da API. */
+export async function replaceAll(data: AppData): Promise<void> {
+  const database = await getDatabase();
+  await database.withTransactionAsync(async () => {
+    await database.runAsync('DELETE FROM transactions');
+    await database.runAsync('DELETE FROM recurring_items');
+    await database.runAsync('DELETE FROM goals');
+    await database.runAsync(
+      `UPDATE profile SET
+        name = ?, monthly_income = ?, extras = ?, monthly_contribution = ?,
+        annual_rate = ?, theme_mode = ?, onboarded = ?, savings_commitment_accepted = ?
+       WHERE id = 1`,
+      data.profile.name,
+      data.profile.monthlyIncome,
+      data.profile.extras,
+      data.profile.monthlyContribution,
+      data.profile.annualRate,
+      data.profile.themeMode,
+      data.profile.onboarded ? 1 : 0,
+      data.profile.savingsCommitmentAccepted ? 1 : 0,
+    );
+    if (data.goal) {
+      await database.runAsync(
+        `INSERT INTO goals (id, title, target_amount, current_amount, deadline_months, created_at)
+         VALUES (?, ?, ?, ?, ?, ?)`,
+        data.goal.id,
+        data.goal.title,
+        data.goal.targetAmount,
+        data.goal.currentAmount,
+        data.goal.deadlineMonths,
+        data.goal.createdAt,
+      );
+    }
+    for (const item of data.transactions) {
+      await database.runAsync(
+        `INSERT INTO transactions (id, type, amount, category, description, date, created_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?)`,
+        item.id,
+        item.type,
+        item.amount,
+        item.category,
+        item.description,
+        item.date,
+        item.createdAt,
+      );
+    }
+    for (const item of data.recurring) {
+      await database.runAsync(
+        `INSERT INTO recurring_items
+          (id, name, icon_key, amount, category, due_day, next_due_date, last_paid_date, created_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        item.id,
+        item.name,
+        item.iconKey,
+        item.amount,
+        item.category,
+        item.dueDay,
+        item.nextDueDate,
+        item.lastPaidDate,
+        item.createdAt,
+      );
+    }
+  });
+}
+
 export async function resetAll(): Promise<void> {
   const database = await getDatabase();
   await database.withTransactionAsync(async () => {

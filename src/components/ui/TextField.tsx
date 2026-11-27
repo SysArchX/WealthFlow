@@ -1,5 +1,5 @@
 import { COLORS } from '../../theme/palette';
-import { Text, TextInput, View } from 'react-native';
+import { Text, TextInput, View, type KeyboardType, type TextInputProps } from 'react-native';
 
 interface TextFieldProps {
   label: string;
@@ -9,6 +9,10 @@ interface TextFieldProps {
   multiline?: boolean;
   autoFocus?: boolean;
   maxLength?: number;
+  secureTextEntry?: boolean;
+  keyboardType?: KeyboardType;
+  autoCapitalize?: 'none' | 'sentences' | 'words' | 'characters';
+  textContentType?: TextInputProps['textContentType'];
 }
 
 export function TextField({
@@ -19,6 +23,10 @@ export function TextField({
   multiline = false,
   autoFocus = false,
   maxLength,
+  secureTextEntry = false,
+  keyboardType,
+  autoCapitalize,
+  textContentType,
 }: TextFieldProps) {
   return (
     <View className="mb-4">
@@ -33,6 +41,10 @@ export function TextField({
           autoCorrect={false}
           multiline={multiline}
           maxLength={maxLength}
+          secureTextEntry={secureTextEntry}
+          keyboardType={keyboardType}
+          autoCapitalize={autoCapitalize}
+          textContentType={textContentType}
           textAlignVertical={multiline ? 'top' : 'center'}
           className={`min-h-[28px] text-[16px] font-medium text-text ${multiline ? 'h-24' : ''}`}
         />
